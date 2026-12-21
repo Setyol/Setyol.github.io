@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability &amp; Statistics - Setyo Luthfi Okta Yohandoko, M.Mat.</title>
+<meta name="description" content="Silabus 16 Pertemuan dan 15 Topik Komprehensif Mata Kuliah Probability &amp; Statistics oleh Setyo Luthfi Okta Yohandoko, M.Mat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- KaTeX untuk Perenderan Rumus Matematika Standar Publikasi -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<style>
+:root{
+  --bg-dark:#0a0a0f;
+  --bg-stage:rgba(18, 18, 26, 0.78);
+  --bg-stage-hover:rgba(22, 22, 32, 0.85);
+  --bg-card-inner:rgba(12, 12, 18, 0.65);
+  --primary:#ff5500;
+  --primary-glow:rgba(255,85,0,0.28);
+  --accent-cyan:#00d2ff;
+  --accent-green:#10b981;
+  --accent-purple:#a855f7;
+  --accent-yellow:#f59e0b;
+  --text-main:#ffffff;
+  --text-muted:#9ca3af;
+  --text-sub:#cbd5e1;
+  --border-subtle:rgba(255,255,255,0.08);
+  --border-focus:rgba(255,85,0,0.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg-dark);color:var(--text-main);overflow-x:hidden;position:relative;line-height:1.75}
+
+/* BACKGROUND GRID PATTERN */
+body::before{
+  content:'';
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(0, 210, 255, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(255, 85, 0, 0.05) 0%, transparent 45%),
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+
+
+.container{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* HEADER STICKY ATAS BERSIH */
+header{
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  background:rgba(10,10,15,0.85);
+  border-bottom:1px solid var(--border-subtle);
+  z-index:1000;
+  padding:14px 0;
+}
+.header-inner{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+}
+.header-left{display:flex;align-items:center}
+.btn-back{
+  display:inline-flex;
+  align-items:center;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  padding:8px 20px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border-subtle);
+  border-radius:100px;
+  transition:all 0.25s ease;
+}
+.btn-back:hover{
+  background:rgba(0,210,255,0.12);
+  border-color:var(--accent-cyan);
+  color:var(--accent-cyan);
+  transform:translateX(-2px);
+}
+
+/* HERO BANNER */
+.lecture-hero{
+  padding:50px 0 30px 0;
+  margin-bottom:30px;
+  text-align:center;
+}
+.main-title{
+  font-size:36px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-1px;
+  margin-bottom:14px;
+  text-align:center;
+  color:var(--accent-cyan);
+  background:linear-gradient(135deg, #00d2ff 0%, #38bdf8 50%, #7dd3fc 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.lecturer-info{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:32px;
+}
+.lecturer-name{
+  font-size:17px;
+  color:var(--text-sub);
+  letter-spacing:0.3px;
+}
+.lecturer-name strong{
+  color:#fff;
+  font-weight:700;
+}
+
+/* FORMAT BERSIH TANPA BORDER & TANPA WARNA-WARNI UNTUK INTRO */
+.intro-section-clean{
+  margin:28px auto;
+  max-width:1040px;
+  text-align:left;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  padding-bottom:36px;
+}
+.intro-section-clean p{
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* 1. TABEL RENCANA PEMBELAJARAN SEMESTER (RPS) - BERSIH TANPA BORDER */
+.rps-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  margin-top:16px;
+}
+.rps-table th{
+  color:#ffffff;
+  font-weight:700;
+  text-align:left;
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  background:transparent;
+  letter-spacing:0.4px;
+}
+.rps-table td{
+  padding:12px 14px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  color:var(--text-sub);
+  vertical-align:top;
+  line-height:1.6;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.rps-table tr:hover td{
+  background:rgba(255,255,255,0.02);
+}
+.col-week{
+  font-family:'Fira Code',monospace;
+  font-weight:700;
+  color:#cbd5e1;
+  white-space:nowrap;
+  text-align: center;
+}
+.tag-badge-clean{
+  color:#e2e8f0;
+  font-weight:500;
+}
+
+/* 2. REFERENSI PUSTAKA UTAMA - BERSIH TANPA BADGE */
+.ref-clean-list{
+  list-style-type:decimal;
+  padding-left:22px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:16px;
+  color:var(--text-sub);
+  font-size:13.5px;
+  line-height:1.7;
+}
+.ref-clean-list li{
+  padding-left:4px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.ref-clean-list em{
+  color:#ffffff;
+}
+
+/* 3. KONTRAK PERKULIAHAN & BOBOT PENILAIAN - BERSIH MONOKROMATIK TANPA BORDER */
+.contract-desc{
+  font-size:14px;
+  color:var(--text-sub);
+  line-height:1.75;
+  margin-bottom:20px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.grading-grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:14px;
+  margin:20px 0;
+}
+.grading-item{
+  background:rgba(255,255,255,0.03);
+  border:none;
+  border-radius:12px;
+  padding:20px 14px;
+  text-align:center;
+  transition:all 0.25s ease;
+}
+.grading-item:hover{
+  background:rgba(255,255,255,0.06);
+  transform:translateY(-2px);
+}
+.grading-pct{
+  font-size:21px;
+  font-weight:800;
+  line-height:1;
+  margin-bottom:8px;
+  font-family:'Fira Code', monospace;
+  color:#ffffff;
+}
+.grading-label{
+  font-size:13.5px;
+  font-weight:700;
+  color:#f1f5f9;
+  line-height:1.35;
+}
+.grading-sub{
+  font-size:12.5px;
+  color:var(--text-muted);
+  margin-top:4px;
+}
+
+/* SLIDE SECTION VERTICAL FLOW */
+.slide-section{
+  margin-bottom:70px;
+  scroll-margin-top:90px;
+}
+.slide-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:18px;
+  border-bottom:1px solid var(--border-subtle);
+  padding-bottom:12px;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.slide-heading{
+  font-size:22px;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-0.5px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.slide-heading::before{
+  content:'';
+  display:inline-block;
+  width:5px;
+  height:20px;
+  background:var(--primary);
+  border-radius:4px;
+}
+
+.slide-action-btns{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.btn-view-orig{
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border-subtle);
+  color:#fff;
+  padding:7px 15px;
+  border-radius:8px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  transition:all 0.2s ease;
+}
+.btn-view-orig:hover{
+  background:rgba(255,85,0,0.15);
+  border-color:var(--primary);
+  color:#ff8800;
+  transform:translateY(-1px);
+}
+
+/* KOTAK STAGE SLIDE TERPADU */
+.slide-stage{
+  background:var(--bg-stage);
+  border:1px solid var(--border-subtle);
+  border-radius:20px;
+  padding:36px;
+  box-shadow:0 20px 45px rgba(0,0,0,0.55);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  transition:all 0.35s ease;
+  position:relative;
+}
+.slide-stage:hover{
+  background:var(--bg-stage-hover);
+  border-color:rgba(255,255,255,0.14);
+  box-shadow:0 25px 60px rgba(0,0,0,0.7);
+}
+
+/* MATERI KAJIAN */
+.topic-narrative{
+  font-size:15px;
+  color:var(--text-sub);
+  line-height:1.85;
+  margin-bottom:28px;
+}
+.topic-narrative p{
+  margin-bottom:16px;
+}
+.topic-narrative p:last-child{
+  margin-bottom:0;
+}
+.topic-narrative strong{
+  color:#fff;
+  font-weight:700;
+}
+
+/* RUMUS & MATEMATIKA KATEX */
+.math-block{
+  background:rgba(0,0,0,0.45);
+  border:1px solid rgba(255,255,255,0.08);
+  border-left:4px solid var(--primary);
+  border-radius:12px;
+  padding:18px 22px;
+  margin:20px 0;
+  overflow-x:auto;
+  font-size:15px;
+}
+.math-block .math-title{
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--accent-cyan);
+  margin-bottom:8px;
+}
+.math-block-cyan{
+  border-left-color:var(--accent-cyan);
+}
+.math-block-purple{
+  border-left-color:var(--accent-purple);
+}
+
+/* VISUALISASI GRAFIK DI BAWAH KONTEN */
+.stage-graphic-container{
+  margin-top:32px;
+  padding-top:28px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.graphic-box{
+  background:rgba(8, 8, 14, 0.85);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:16px;
+  padding:24px 20px 18px 20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.graphic-title{
+  font-size:14px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:0.3px;
+  margin-bottom:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.graphic-caption{
+  font-size:12.5px;
+  color:var(--text-muted);
+  margin-bottom:18px;
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.graphic-box svg{
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:0 auto;
+}
+
+/* KEYFRAME ANIMASI GRAFIK SVG */
+@keyframes drawPath{
+  to{stroke-dashoffset:0;}
+}
+@keyframes pulseGlow{
+  0%,100%{r:4;opacity:0.6;filter:drop-shadow(0 0 2px rgba(255,85,0,0.4));}
+  50%{r:6.5;opacity:1;filter:drop-shadow(0 0 8px rgba(255,85,0,0.9));}
+}
+@keyframes pulseWarn{
+  0%,100%{r:5;filter:drop-shadow(0 0 3px rgba(239,68,68,0.5));}
+  50%{r:7.5;filter:drop-shadow(0 0 10px rgba(239,68,68,1));}
+}
+@keyframes floatItem{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+@keyframes dashFlow{
+  to{stroke-dashoffset:-30;}
+}
+@keyframes growBarAnim{
+  from{transform:scaleY(0);}
+  to{transform:scaleY(1);}
+}
+
+.anim-draw-line{
+  stroke-dasharray:1200;
+  stroke-dashoffset:1200;
+  animation:drawPath 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-pulse-point{
+  animation:pulseGlow 2.2s infinite ease-in-out;
+}
+.anim-pulse-warn{
+  animation:pulseWarn 1.8s infinite ease-in-out;
+}
+.anim-float{
+  animation:floatItem 3.2s infinite ease-in-out;
+}
+.anim-dash-flow{
+  stroke-dasharray:6,4;
+  animation:dashFlow 1.5s linear infinite;
+}
+.anim-grow-bar{
+  transform-origin:bottom;
+  animation:growBarAnim 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* SCROLL REVEAL OBSERVER */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MODAL PRATINJAU GAMBAR */
+.modal-overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  background:rgba(0,0,0,0.88);
+  backdrop-filter:blur(10px);
+  z-index:99999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.modal-overlay.active{
+  display:flex;
+}
+.modal-content{
+  position:relative;
+  max-width:92vw;
+  max-height:92vh;
+  background:var(--bg-dark);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,0.8);
+}
+.modal-content img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:86vh;
+  display:block;
+  object-fit:contain;
+}
+.modal-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:rgba(0,0,0,0.7);
+  border:1px solid rgba(255,255,255,0.2);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  cursor:pointer;
+  transition:all 0.2s ease;
+  z-index:2;
+}
+.modal-close:hover{
+  background:var(--primary);
+  transform:scale(1.1);
+}
+
+@media(max-width:880px){
+  .grading-grid{grid-template-columns:repeat(2, 1fr)}
+}
+@media(max-width:680px){
+  .container{padding:0 18px}
+  .main-title{font-size:26px}
+  .slide-stage{padding:22px 18px}
+}
+/* NOTE SHEET & CARDS ARCHITECTURE (MATCHING CRAFTED NOTE STUDY SHEETS) */
+.note-sheet{
+  background: var(--bg-stage);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 28px 26px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.35s ease;
+}
+.note-sheet:hover{
+  border-color: rgba(255,255,255,0.14);
+}
+.note-grid{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+.col-12{ grid-column: span 12; }
+.col-8{ grid-column: span 8; }
+.col-7{ grid-column: span 7; }
+.col-6{ grid-column: span 6; }
+.col-5{ grid-column: span 5; }
+.col-4{ grid-column: span 4; }
+.col-3{ grid-column: span 3; }
+
+.note-card{
+  background: rgba(14, 14, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+}
+.note-card:hover{
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(18, 18, 28, 0.85);
+  transform: translateY(-2px);
+}
+.card-title-bar{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.card-num{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(0, 210, 255, 0.12);
+  color: var(--accent-cyan);
+  font-family: 'Fira Code', monospace;
+}
+.card-title{
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+.card-body{
+  font-size: 13.5px;
+  color: var(--text-sub);
+  line-height: 1.7;
+  word-spacing: normal;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.card-body p{
+  margin-bottom: 10px;
+  word-spacing: normal;
+  line-height: 1.7;
+  text-align: justify;
+  text-justify: inter-word;
+}
+.card-body p:last-child{
+  margin-bottom: 0;
+}
+.note-bullets{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note-bullets li{
+  position: relative;
+  padding-left: 0;
+  line-height: 1.65;
+  word-spacing: normal;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+
+/* FORMULA PILLS & BOXES */
+.formula-box{
+  font-size: 14.5px;
+  background: rgba(0, 210, 255, 0.06);
+  border: 1px solid rgba(0, 210, 255, 0.22);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.formula-box-orange{
+  background: rgba(255, 85, 0, 0.06);
+  border-color: rgba(255, 85, 0, 0.25);
+}
+.formula-box-purple{
+  background: rgba(168, 85, 247, 0.06);
+  border-color: rgba(168, 85, 247, 0.25);
+}
+.formula-box-green{
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+.formula-box-cyan{
+  background: rgba(0, 210, 255, 0.06);
+  border-color: rgba(0, 210, 255, 0.25);
+}
+
+/* STEP SOLUTION BOX */
+.solution-box{
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  word-spacing: normal;
+}
+.solution-label{
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #ff8800;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* MINI SVG CONTAINER INSIDE CARDS */
+.card-svg{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0;
+}
+.card-svg svg{
+  max-width: 100%;
+  height: auto;
+}
+
+/* COMPARISON TABLES INSIDE CARDS */
+.mini-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 6px 0;
+  word-spacing: normal;
+}
+.mini-table th{
+  padding: 8px 10px;
+  text-align: left;
+  color: #fff;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.2px;
+}
+.mini-table td{
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-sub);
+  line-height: 1.55;
+  vertical-align: top;
+}
+.mini-table tr:hover td{
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* REAL WORLD APP GRID */
+.app-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.app-item{
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.app-item i{
+  font-size: 18px;
+  margin-bottom: 6px;
+  display: block;
+}
+.app-item .app-name{
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+}
+.app-item .app-desc{
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* QUOTE FOOTER */
+.note-quote{
+  margin-top: 22px;
+  padding: 12px 22px;
+  text-align: center;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+  font-style: italic;
+  color: #e2e8f0;
+  letter-spacing: 0.2px;
+}
+
+/* CHECKPOINT CARD */
+.checkpoint-card{
+  background: linear-gradient(135deg, rgba(168,85,247,0.08) 0%, rgba(18,18,26,0.85) 100%);
+  border: 1px solid rgba(168,85,247,0.3);
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin: 50px 0 70px 0;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+}
+.checkpoint-card p{
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+@media(max-width: 960px){
+  .col-12, .col-8, .col-7, .col-6, .col-5, .col-4, .col-3{
+    grid-column: span 12 !important;
+  }
+  .note-sheet{
+    padding: 20px 16px;
+  }
+}
+/* STANDARISASI UKURAN KATEX AGAR TIDAK TERLALU BESAR */
+.katex {
+  font-size: 1em !important;
+}
+.katex-display {
+  font-size: 1.08em !important;
+}
+
+/* BULLET POINTS TABEL RPS */
+.rps-bullets{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rps-bullets li{
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-sub);
+  text-align: justify;
+  text-justify: inter-word;
+}
+.rps-bullets li::before{
+  content: '\2022';
+  position: absolute;
+  left: 2px;
+  color: var(--accent-cyan);
+  font-size: 13px;
+}
+/* RESPONSIVE GRID KKTP */
+.tkt-grid-4{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.tkt-grid-4 > div > div:last-child{
+  text-align: justify;
+  text-justify: inter-word;
+}
+@media(max-width: 820px){
+  .tkt-grid-4{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media(max-width: 520px){
+  .tkt-grid-4{
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- HEADER STICKY ATAS BERSIH -->
+<header>
+  <div class="container header-inner">
+    <div class="header-left">
+      <a href="index.html" class="btn-back">
+        Portofolio
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO BANNER -->
+  <section class="lecture-hero reveal" id="slide-0">
+    <h1 class="main-title">Probability &amp; Statistics</h1>
+
+    <div class="lecturer-info">
+      <span class="lecturer-name">Pengampu Mata Kuliah : <strong>Setyo Luthfi Okta Yohandoko, M.Mat.</strong></span>
+    </div>
+
+        <!-- ==========================================
+         URUTAN 1: KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP)
+         ========================================== -->
+    <div class="intro-section-clean">
+      <div style="margin-bottom:14px;">
+        <h2 style="font-size:22px;font-weight:800;color:#ffffff;margin:0 0 6px 0;">Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)</h2>
+        <p style="font-size:14px;color:#94a3b8;margin:0;">Matriks Capaian Pembelajaran Lulusan (CPL), Capaian Pembelajaran Mata Kuliah (CPMK) Berbasis OBE, serta Standar Evaluasi Ketercapaian</p>
+      </div>
+
+      <!-- Pemetaan CPL -->
+      <div class="tkt-grid-4" style="margin:18px 0 24px 0;">
+        <div style="background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;">
+          <div style="font-size:12px;font-weight:700;color:#00d2ff;letter-spacing:0.5px;margin-bottom:5px;">CPL-1 (Sikap &amp; Tata Nilai)</div>
+          <div style="font-size:12.5px;color:var(--text-sub);line-height:1.55;">Menunjukkan sikap bertanggung jawab, integritas ilmiah, objektivitas data, dan etika akademik dalam analisis kuantitatif.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;">
+          <div style="font-size:12px;font-weight:700;color:#00d2ff;letter-spacing:0.5px;margin-bottom:5px;">CPL-2 (Penguasaan Pengetahuan)</div>
+          <div style="font-size:12.5px;color:var(--text-sub);line-height:1.55;">Menguasai fondasi aksioma probabilitas, statistika deskriptif, sebaran peluang teoretis, dan prinsip inferensi statistik.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;">
+          <div style="font-size:12px;font-weight:700;color:#00d2ff;letter-spacing:0.5px;margin-bottom:5px;">CPL-3 (Keterampilan Umum)</div>
+          <div style="font-size:12.5px;color:var(--text-sub);line-height:1.55;">Mampu menerapkan pemikiran logis, kritis, sistematis, dan analitis dalam menginterpretasikan fenomena acak dan data empiris.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;">
+          <div style="font-size:12px;font-weight:700;color:#00d2ff;letter-spacing:0.5px;margin-bottom:5px;">CPL-4 (Keterampilan Khusus)</div>
+          <div style="font-size:12.5px;color:var(--text-sub);line-height:1.55;">Mampu merancang sampling acak, menguji hipotesis parametrik/non-parametrik, serta memodelkan regresi linier dan logistik.</div>
+        </div>
+      </div>
+
+      <!-- Tabel Matriks CPMK & Target Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) -->
+      <table class="rps-table">
+        <thead>
+          <tr>
+            <th style="width:85px;">Kode</th>
+            <th style="width:230px;">Capaian Pembelajaran (CPMK)</th>
+            <th>Indikator Ketercapaian &amp; Ruang Lingkup Kajian</th>
+            <th style="width:190px;">Alur Pertemuan &amp; Bentuk Evaluasi</th>
+            <th style="width:110px;">Target KKTP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-week">CPMK 1</td>
+            <td><strong>Fondasi Probabilitas &amp; Karakteristik Data</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Mampu mendefinisikan statistika dan peranan teori peluang dalam pengambilan keputusan di bawah ketidakpastian</li>
+                <li>Mampu membedakan secara tepat konsep populasi vs sampel serta parameter vs statistik</li>
+                <li>Mampu mengklasifikasikan tipe data (kualitatif vs kuantitatif) dan 4 skala pengukuran (Nominal, Ordinal, Interval, Rasio)</li>
+              </ul>
+            </td>
+            <td>
+              <div style="line-height:1.55;">
+                <div style="color:#ffffff;font-weight:600;margin-bottom:3px;">Minggu 2 (W2)</div>
+                <div style="font-size:12px;color:var(--text-sub);">
+                  &bull; Tugas I (W3)<br>
+                  &bull; Kuis I (W7)<br>
+                  &bull; UTS (W8)
+                </div>
+              </div>
+            </td>
+            <td><span class="col-week" style="color:#00d2ff;">&ge; 80%</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">CPMK 2</td>
+            <td><strong>Statistika Deskriptif &amp; Eksplorasi Visual</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Mampu mengkalkulasi ukuran pemusatan (Mean, Median, Modus) dan penyebaran data (Rentang, Varians, Standar Deviasi)</li>
+                <li>Mampu menyusun ringkasan lima angka, kuartil ($Q_1, Q_2, Q_3$), dan jangkauan antarkuartil (IQR)</li>
+                <li>Mampu menyajikan data melalui histogram, diagram garis, box plot, serta mendeteksi pencilan ($1.5 \times \text{IQR}$)</li>
+              </ul>
+            </td>
+            <td>
+              <div style="line-height:1.55;">
+                <div style="color:#ffffff;font-weight:600;margin-bottom:3px;">Minggu 3 &ndash; 4 (W3 &ndash; W4)</div>
+                <div style="font-size:12px;color:var(--text-sub);">
+                  &bull; Tugas I (W3)<br>
+                  &bull; Kuis I (W7)<br>
+                  &bull; UTS (W8)
+                </div>
+              </div>
+            </td>
+            <td><span class="col-week" style="color:#00d2ff;">&ge; 75%</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">CPMK 3</td>
+            <td><strong>Teori Peluang &amp; Inferensi Bayes</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Mampu merumuskan ruang sampel ($S$), kejadian acak ($A$), dan aksioma dasar probabilitas</li>
+                <li>Mampu menghitung peluang kejadian saling lepas, beririsan, peluang bersyarat $P(A \mid B)$, dan menguji independensi</li>
+                <li>Mampu menerapkan Hukum Peluang Total dan Teorema Bayes dalam pembaruan peluang berdasarkan informasi empiris baru</li>
+              </ul>
+            </td>
+            <td>
+              <div style="line-height:1.55;">
+                <div style="color:#ffffff;font-weight:600;margin-bottom:3px;">Minggu 5 &ndash; 6 (W5 &ndash; W6)</div>
+                <div style="font-size:12px;color:var(--text-sub);">
+                  &bull; Tugas II (W5)<br>
+                  &bull; Kuis I (W7)<br>
+                  &bull; UTS (W8)
+                </div>
+              </div>
+            </td>
+            <td><span class="col-week" style="color:#00d2ff;">&ge; 75%</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">CPMK 4</td>
+            <td><strong>Peubah Acak &amp; Distribusi Probabilitas Teoretis</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Mampu memformulasikan peubah acak diskrit dan kontinu, serta menghitung nilai harapan $E(X)$ dan varians $\text{Var}(X)$</li>
+                <li>Mampu mengaplikasikan distribusi diskrit (Binomial, Poisson) dan distribusi kontinu (Normal Gauss, t-Student, Chi-Square)</li>
+                <li>Mampu mentransformasikan skor-$Z$, membaca tabel distribusi statistik baku, serta memahami Teorema Limit Pusat (CLT)</li>
+              </ul>
+            </td>
+            <td>
+              <div style="line-height:1.55;">
+                <div style="color:#ffffff;font-weight:600;margin-bottom:3px;">Minggu 9 &ndash; 12 (W9 &ndash; W12)</div>
+                <div style="font-size:12px;color:var(--text-sub);">
+                  &bull; Tugas III (W11)<br>
+                  &bull; Kuis II (W15)<br>
+                  &bull; UAS (W16)
+                </div>
+              </div>
+            </td>
+            <td><span class="col-week" style="color:#00d2ff;">&ge; 70%</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">CPMK 5</td>
+            <td><strong>Pemodelan Prediktif &amp; Evaluasi Regresi</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Mampu membangun model Regresi Linier Sederhana metode kuadrat terkecil (OLS) dan menguji asumsi klasik Gauss-Markov</li>
+                <li>Mampu mengukur performa regresi linier menggunakan metrik determinasi ($R^2$), MSE, dan RMSE</li>
+                <li>Mampu memodelkan Regresi Logistik biner melalui fungsi Sigmoid, menganalisis matriks konfusi, dan metrik klasifikasi</li>
+              </ul>
+            </td>
+            <td>
+              <div style="line-height:1.55;">
+                <div style="color:#ffffff;font-weight:600;margin-bottom:3px;">Minggu 13 &ndash; 14 (W13 &ndash; W14)</div>
+                <div style="font-size:12px;color:var(--text-sub);">
+                  &bull; Tugas IV (W13)<br>
+                  &bull; Kuis II (W15)<br>
+                  &bull; UAS (W16)
+                </div>
+              </div>
+            </td>
+            <td><span class="col-week" style="color:#00d2ff;">&ge; 70%</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Rubrik Skala Kriteria Ketercapaian Tujuan Pembelajaran (KKTP) -->
+      <div style="margin-top:20px;">
+        <div style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:10px;">Standar Kriteria Ketercapaian Tujuan Pembelajaran (Rubrik KKTP):</div>
+        <div class="tkt-grid-4">
+          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;">
+            <div style="font-size:12px;font-weight:700;color:#10b981;margin-bottom:4px;">Sangat Baik (&ge; 85)</div>
+            <div style="font-size:12px;color:var(--text-sub);line-height:1.5;">Penguasaan konsep mendalam, kalkulasi akurat 100%, serta analisis dan penalaran data kritis secara mandiri.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;">
+            <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">Baik (70 &ndash; 84)</div>
+            <div style="font-size:12px;color:var(--text-sub);line-height:1.5;">Menguasai konsep utama secara tepat, prosedur hitung benar dengan kekeliruan minor, dan interpretasi logis.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;">
+            <div style="font-size:12px;font-weight:700;color:#f59e0b;margin-bottom:4px;">Cukup (55 &ndash; 69)</div>
+            <div style="font-size:12px;color:var(--text-sub);line-height:1.5;">Memahami konsep dasar namun membutuhkan bimbingan pada kalkulasi tingkat lanjut atau interpretasi inferensi.</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;">
+            <div style="font-size:12px;font-weight:700;color:#ef4444;margin-bottom:4px;">Kurang (&lt; 55)</div>
+            <div style="font-size:12px;color:var(--text-sub);line-height:1.5;">Belum mencapai standar ketercapaian kompetensi minimal; memerlukan pembinaan akademik atau program remedial.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         URUTAN 2: RENCANA PEMBELAJARAN SEMESTER (RPS)
+         ========================================== -->
+    <div class="intro-section-clean">
+      <div style="margin-bottom:12px;">
+        <h2 style="font-size:22px;font-weight:800;color:#ffffff;margin:0 0 6px 0;">Rencana Pembelajaran Semester (RPS)</h2>
+        <p style="font-size:14px;color:#94a3b8;margin:0;">Matriks Rencana Pembelajaran dalam Tabel List</p>
+      </div>
+
+      <table class="rps-table">
+        <thead>
+          <tr>
+            <th style="width:85px;">Minggu</th>
+            <th style="width:190px;">Pokok Bahasan</th>
+            <th>Uraian Materi / Rincian Kajian</th>
+            <th style="width:180px;">Aktivitas &amp; Evaluasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-week">W1</td>
+            <td><strong>Orientasi Perkuliahan &amp; Kontrak Belajar</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Pengenalan silabus dan rancangan pembelajaran semester (RPS)</li>
+                <li>Penetapan kontrak pembelajaran dan tata tertib perkuliahan</li>
+                <li>Penjelasan bobot evaluasi: Presensi (10%), Tugas (10%), Kuis (20%), UTS (30%), UAS (30%)</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W2</td>
+            <td><strong>Pengantar Probabilitas &amp; Statistika serta Tipe Data &amp; Skala Pengukuran</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Definisi Statistika dan Teori Peluang dalam pengambilan keputusan</li>
+                <li>Dua cabang utama: Statistika Deskriptif vs Statistika Inferensial</li>
+                <li>Populasi vs Sampel serta Parameter vs Statistik</li>
+                <li>Tipe data: Kualitatif (Kategorik) dan Kuantitatif (Diskrit vs Kontinu)</li>
+                <li>Empat skala pengukuran data: Nominal, Ordinal, Interval, dan Rasio</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W3</td>
+            <td><strong>Statistika Deskriptif (Ukuran Pemusatan &amp; Penyebaran Data)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Ukuran pemusatan data: Mean (rata-rata), Median (nilai tengah), dan Modus</li>
+                <li>Ukuran penyebaran data: Rentang (Range), Varians ($s^2$), dan Standar Deviasi ($s$)</li>
+                <li>Kuartil ($Q_1, Q_2, Q_3$) dan Jangkauan Antar-Kuartil (IQR)</li>
+                <li>Penyusunan ringkasan lima angka (Five-Number Summary)</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi &amp; Tugas I</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W4</td>
+            <td><strong>Representasi &amp; Distribusi Data</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Tabel distribusi frekuensi dan frekuensi kumulatif</li>
+                <li>Representasi visual: Histogram, Diagram Batang, Diagram Lingkaran, Grafik Garis, dan Box Plot</li>
+                <li>Karakteristik bentuk sebaran: Kemiringan (Skewness) dan Keruncingan (Kurtosis)</li>
+                <li>Metode deteksi data pencilan (Outliers) berbasis $1.5 \times \text{IQR}$</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W5</td>
+            <td><strong>Dasar Teori Peluang &amp; Peluang Bersyarat</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Konsep dasar peluang, ruang sampel ($S$), dan kejadian ($A$)</li>
+                <li>Aturan penjumlahan peluang kejadian saling lepas dan beririsan</li>
+                <li>Formula peluang bersyarat: $P(A \mid B) = P(A \cap B) / P(B)$</li>
+                <li>Aturan perkalian, aturan rantai, dan sifat saling bebas (independensi)</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi &amp; Tugas II</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W6</td>
+            <td><strong>Teorema Bayes</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Konsep pembaruan peluang berdasarkan bukti empiris baru (Prior, Likelihood, Posterior, Evidence)</li>
+                <li>Formulasi Teorema Bayes dan pembuktian Hukum Peluang Total</li>
+                <li>Studi kasus aplikatif: pengujian penyakit medis dan filter klasifikasi email spam</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W7</td>
+            <td><strong>Evaluasi Formatif Tengah Semester (Kuis I)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Evaluasi formatif tengah semester menguji penguasaan materi Minggu 1 hingga Minggu 6</li>
+                <li>Uji pemahaman konseptual dan perhitungan statistika deskriptif, peluang, serta Bayes</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Kuis I (Bobot 10%)</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W8</td>
+            <td><strong>Ujian Tengah Semester (UTS)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Evaluasi sumatif resmi tengah semester kurikulum terpadu</li>
+                <li>Pengujian komprehensif seluruh kompetensi fondasi probabilitas dan statistika deskriptif</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">UTS (Bobot 30%)</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W9</td>
+            <td><strong>Peubah Acak (Random Variables)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Konsep peubah acak: variabel diskrit vs variabel kontinu</li>
+                <li>Fungsi Massa Peluang (PMF) dan Fungsi Kepekatan Peluang (PDF)</li>
+                <li>Fungsi Distribusi Kumulatif (CDF) $F(x) = P(X \le x)$</li>
+                <li>Perhitungan Nilai Harapan / Ekspektasi $E(X)$ dan Varians $\text{Var}(X)$</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W10</td>
+            <td><strong>Distribusi Peluang Teoretis Utama &amp; Teorema Limit Pusat (CLT)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Distribusi diskrit: Bernoulli, Binomial, dan Poisson</li>
+                <li>Distribusi kontinu: Seragam (Uniform) dan Eksponensial</li>
+                <li>Pernyataan dan mekanisme Teorema Limit Pusat (CLT) untuk sampel $n \ge 30$</li>
+                <li>Karakteristik Standard Error ($\text{SE} = \sigma / \sqrt{n}$) dan konvergensi kurva normal</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W11</td>
+            <td><strong>Distribusi Normal (Gauss)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Karakteristik kurva lonceng simetris Gaussian berpusat di rata-rata $\mu$</li>
+                <li>Aturan empiris tiga sigma (68.26% - 95.44% - 99.73%)</li>
+                <li>Transformasi standardisasi Skor-$Z$ ($Z = (X-\mu)/\sigma$)</li>
+                <li>Pembacaan tabel distribusi normal baku dan kalkulasi probabilitas selang</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi &amp; Tugas III</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W12</td>
+            <td><strong>Distribusi-t Student &amp; Distribusi Chi-Square</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Karakteristik distribusi-$t$ saat standar deviasi populasi $\sigma$ tidak diketahui dan sampel $n < 30$</li>
+                <li>Derajat bebas ($df = n-1$) dan fenomena ekor tebal (*heavier tails*)</li>
+                <li>Distribusi Chi-Square ($\chi^2 = \sum Z_i^2$) dan sifat asimetris miring ke kanan</li>
+                <li>Penerapan uji keselarasan (*Goodness of Fit*) dan uji independensi tabel kontingensi</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W13</td>
+            <td><strong>Regresi Linier Sederhana</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Model persamaan regresi linier sederhana $Y = \beta_0 + \beta_1 X + \varepsilon$</li>
+                <li>Estimasi parameter koefisien intersep dan slope metode kuadrat terkecil (OLS)</li>
+                <li>Metrik evaluasi: MSE, RMSE, MAE, dan Koefisien Determinasi ($R^2$)</li>
+                <li>Empat asumsi klasik Gauss-Markov: linearitas, independensi, homoskedastisitas, dan normalitas galat</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi &amp; Tugas IV</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W14</td>
+            <td><strong>Regresi Logistik</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Konsep pemodelan klasifikasi probabilistik target biner $Y \in \{0, 1\}$</li>
+                <li>Fungsi aktivasi Sigmoid $\sigma(z) = 1/(1+e^{-z})$ dan ambang batas keputusan (*threshold* 0.5)</li>
+                <li>Struktur matriks konfusi $2 \times 2$ (TP, FP, FN, TN)</li>
+                <li>Evaluasi performa klasifikasi: Akurasi, Presisi, Recall, F1-Score, dan kurva ROC-AUC</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Pembahasan Materi</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W15</td>
+            <td><strong>Evaluasi Formatif Akhir Semester (Kuis II)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Evaluasi formatif kedua mencakup materi inferensial pasca-UTS (Minggu 9 sampai Minggu 14)</li>
+                <li>Uji pemahaman distribusi sampling, uji-$t$, Chi-Square, dan interpretasi output regresi</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">Kuis II (Bobot 10%)</span></td>
+          </tr>
+          <tr>
+            <td class="col-week">W16</td>
+            <td><strong>Ujian Akhir Semester (UAS)</strong></td>
+            <td>
+              <ul class="rps-bullets">
+                <li>Evaluasi sumatif akhir komprehensif mengintegrasikan seluruh 16 minggu perkuliahan</li>
+                <li>Penilaian terpadu pemodelan data inferensial, uji hipotesis, dan penalaran statistik terapan</li>
+              </ul>
+            </td>
+            <td><span class="tag-badge-clean">UAS (Bobot 30%)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==========================================
+         URUTAN 3: REFERENSI PUSTAKA UTAMA
+         ========================================== -->
+    <div class="intro-section-clean">
+      <div style="margin-bottom:12px;">
+        <h2 style="font-size:22px;font-weight:800;color:#ffffff;margin:0 0 6px 0;">Referensi Pustaka Utama</h2>
+        <p style="font-size:14px;color:#94a3b8;margin:0;">Sumber / Silabus Acuan Perkuliahan</p>
+      </div>
+
+      <ol class="ref-clean-list">
+        <li>
+          Walpole, R. E., Myers, R. H., Myers, S. L., &amp; Ye, K. (2012). <em>Probability &amp; Statistics for Engineers &amp; Scientists</em> (Edisi ke-9). Boston: Prentice Hall / Pearson Education.
+        </li>
+        <li>
+          Ross, S. M. (2014). <em>Introduction to Probability and Statistics for Engineers and Scientists</em> (Edisi ke-5). London: Academic Press / Elsevier.
+        </li>
+        <li>
+          Montgomery, D. C., &amp; Runger, G. C. (2018). <em>Applied Statistics and Probability for Engineers</em> (Edisi ke-7). New York: John Wiley &amp; Sons.
+        </li>
+        <li>
+          Hogg, R. V., McKean, J. W., &amp; Craig, A. T. (2019). <em>Introduction to Mathematical Statistics</em> (Edisi ke-8). Boston: Pearson.
+        </li>
+        <li>
+          James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2021). <em>An Introduction to Statistical Learning: with Applications in R</em> (Edisi ke-2). New York: Springer.
+        </li>
+      </ol>
+    </div>
+
+    <!-- ==========================================
+         URUTAN 4: KONTRAK PERKULIAHAN & BOBOT PENILAIAN
+         ========================================== -->
+    <div id="pertemuan-1" class="intro-section-clean" style="border-bottom:none;">
+      <div style="margin-bottom:12px;">
+        <h2 style="font-size:22px;font-weight:800;color:#ffffff;margin:0 0 10px 0;">Kontrak Perkuliahan &amp; Bobot Penilaian</h2>
+      </div>
+      <p class="contract-desc">
+        Selamat datang pada perkuliahan <strong>Probabilitas &amp; Statistika</strong>. Pertemuan pertama difokuskan pada perkenalan, tata tertib akademik pembelajaran, pemahaman silabus semester, serta penetapan kontrak evaluasi pembelajaran. Sistem penilaian dirancang adil dan transparan mencakup ranah formatif berkala dan sumatif:
+      </p>
+
+      <!-- 5 Pilar Penilaian: Kehadiran 10%, Tugas 10%, Kuis 20%, UTS 30%, UAS 30% -->
+      <div class="grading-grid">
+        <div class="grading-item">
+          <div class="grading-pct">10%</div>
+          <div class="grading-label">Partisipasi Kehadiran</div>
+          <div class="grading-sub">Presensi &amp; Keaktifan Kelas</div>
+        </div>
+        <div class="grading-item">
+          <div class="grading-pct">10%</div>
+          <div class="grading-label">Tugas I, II, III, IV</div>
+          <div class="grading-sub">Rata-rata 4 Tugas Terstruktur</div>
+        </div>
+        <div class="grading-item">
+          <div class="grading-pct">20%</div>
+          <div class="grading-label">Kuis I dan Kuis II</div>
+          <div class="grading-sub">Formatif W7 &amp; W15<br>(Masing-masing 10%)</div>
+        </div>
+        <div class="grading-item">
+          <div class="grading-pct">30%</div>
+          <div class="grading-label">UTS</div>
+          <div class="grading-sub">Ujian Tengah Semester (W8)</div>
+        </div>
+        <div class="grading-item">
+          <div class="grading-pct">30%</div>
+          <div class="grading-label">UAS</div>
+          <div class="grading-sub">Ujian Akhir Semester (W16)</div>
+        </div>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);text-align:right;">
+        Total Bobot Kumulatif: <strong style="color:#fff">100%</strong> | Standar Kelulusan Mengikuti Konversi Nilai Akademik Universitas
+      </div>
+    </div>
+
+  </section>
+
+  
+  <!-- ==========================================
+       TOPIK 1: PENGANTAR PROBABILITAS & STATISTIKA
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-1">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 1: Pengantar Probabilitas &amp; Statistika</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-1-intro.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 1
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. What is Statistics? -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Apa itu Statistika? (What is Statistics?)</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li><strong>Statistika</strong> adalah ilmu yang mempelajari seni dan metode pengumpulan, pengorganisasian, penyajian, analisis, dan penarikan kesimpulan dari data.</li>
+              <li>Membantu pengambilan keputusan berbasis bukti empiris (<em>evidence-based decisions</em>) serta menemukan pola-pola bermakna di balik data.</li>
+              <li>Diterapkan luas di bidang bisnis, sains, teknik rekayasa, kesehatan, perbankan, hingga kecerdasan buatan (Machine Learning).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. What is Probability? -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Apa itu Teori Peluang? (What is Probability?)</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li><strong>Teori Peluang</strong> adalah ukuran kuantitatif matematis atas seberapa besar kemungkinan suatu kejadian acak akan terjadi.</li>
+              <li>Nilai probabilitas selalu berada pada rentang tertutup antara 0 hingga 1 (atau 0% hingga 100%).</li>
+              <li>Nilai 0 menandakan kejadian mustahil terjadi, sedangkan nilai 1 menandakan kejadian pasti terjadi.</li>
+              <li>Menjadi fondasi teoretis untuk memodelkan ketidakpastian dan keacakan dalam situasi dunia nyata.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Branches of Statistics -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Dua Cabang Utama Statistika</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 460 110" style="max-height:100px;">
+                <rect x="150" y="8" width="160" height="30" rx="8" fill="rgba(0,210,255,0.15)" stroke="#00d2ff" stroke-width="1.5" />
+                <text x="230" y="28" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Statistika</text>
+                <path d="M 230 38 L 230 55 M 100 55 L 360 55 M 100 55 L 100 70 M 360 55 L 360 70" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none" />
+                <rect x="20" y="70" width="160" height="34" rx="8" fill="rgba(255,85,0,0.15)" stroke="#ff5500" stroke-width="1.5" />
+                <text x="100" y="91" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Statistika Deskriptif</text>
+                <rect x="280" y="70" width="160" height="34" rx="8" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.5" />
+                <text x="360" y="91" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Statistika Inferensial</text>
+              </svg>
+            </div>
+            <ul class="note-bullets" style="margin-top:8px;">
+              <li><strong>Statistika Deskriptif:</strong> Meringkas dan menggambarkan fitur utama data tanpa generalisasi ke luar sampel (contoh: Mean, Median, Ragam, Grafik Histogram).</li>
+              <li><strong>Statistika Inferensial:</strong> Menggunakan data sampel untuk menarik kesimpulan dan menguji hipotesis tentang populasi (contoh: Uji Hipotesis, Interval Kepercayaan, Regresi).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Population vs Sample -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Populasi vs Sampel (Population vs Sample)</span>
+          </div>
+          <div class="card-body">
+            <!-- Ilustrasi Baru Populasi & Sampel: Representasi Himpunan Elemen Nyata & Sampling -->
+            <div class="card-svg">
+              <svg viewBox="0 0 460 130" style="max-height:125px;">
+                <!-- Kotak Populasi Lengkap (Kiri) -->
+                <rect x="15" y="10" width="180" height="110" rx="10" fill="rgba(0,210,255,0.05)" stroke="#00d2ff" stroke-width="1.4" stroke-dasharray="4,4" />
+                <text x="105" y="26" fill="#00d2ff" font-size="11.5" font-weight="700" text-anchor="middle">Populasi Lengkap (N)</text>
+                <text x="105" y="40" fill="#9ca3af" font-size="10" text-anchor="middle">Seluruh Individu / Objek</text>
+                
+                <!-- Gugusan Elemen/Ikon Orang Populasi -->
+                <!-- Baris 1 -->
+                <circle cx="45" cy="56" r="4.5" fill="#38bdf8" />
+                <path d="M 37 70 C 37 63, 53 63, 53 70 Z" fill="#38bdf8" />
+                <circle cx="75" cy="56" r="4.5" fill="#94a3b8" />
+                <path d="M 67 70 C 67 63, 83 63, 83 70 Z" fill="#94a3b8" />
+                <circle cx="105" cy="56" r="4.5" fill="#38bdf8" />
+                <path d="M 97 70 C 97 63, 113 63, 113 70 Z" fill="#38bdf8" />
+                <circle cx="135" cy="56" r="4.5" fill="#94a3b8" />
+                <path d="M 127 70 C 127 63, 143 63, 143 70 Z" fill="#94a3b8" />
+                <circle cx="165" cy="56" r="4.5" fill="#38bdf8" />
+                <path d="M 157 70 C 157 63, 173 63, 173 70 Z" fill="#38bdf8" />
+
+                <!-- Baris 2 -->
+                <circle cx="55" cy="84" r="4.5" fill="#94a3b8" />
+                <path d="M 47 98 C 47 91, 63 91, 63 98 Z" fill="#94a3b8" />
+                <!-- 2 Orang Terpilih Sampling (Warna Emas/Oranye) -->
+                <circle cx="90" cy="84" r="5" fill="#ff5500" />
+                <path d="M 81 98 C 81 90, 99 90, 99 98 Z" fill="#ff5500" />
+                <circle cx="125" cy="84" r="5" fill="#ff5500" />
+                <path d="M 116 98 C 116 90, 134 90, 134 98 Z" fill="#ff5500" />
+                <circle cx="155" cy="84" r="4.5" fill="#94a3b8" />
+                <path d="M 147 98 C 147 91, 163 91, 163 98 Z" fill="#94a3b8" />
+
+                <text x="105" y="112" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">Parameter: &mu;, &sigma;, &sigma;&sup2;, p</text>
+
+                <!-- Panah 1: Sampling Acak (Atas) -->
+                <path d="M 205 45 C 240 28, 260 28, 290 42" fill="none" stroke="#f59e0b" stroke-width="2.2" class="anim-dash-flow" />
+                <polygon points="293,42 283,38 285,46" fill="#f59e0b" />
+                <text x="248" y="26" fill="#fcd34d" font-size="10" font-weight="700" text-anchor="middle">1. Sampling</text>
+
+                <!-- Panah 2: Inferensi Generalisasi (Bawah) -->
+                <path d="M 290 85 C 260 100, 240 100, 205 85" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="4,3" class="anim-dash-flow" />
+                <polygon points="202,85 212,81 210,89" fill="#10b981" />
+                <text x="248" y="112" fill="#34d399" font-size="10" font-weight="700" text-anchor="middle">2. Inferensi</text>
+
+                <!-- Kotak Sampel Terpilih (Kanan) -->
+                <rect x="300" y="10" width="145" height="110" rx="10" fill="rgba(255,85,0,0.08)" stroke="#ff5500" stroke-width="1.6" />
+                <text x="372" y="26" fill="#ff8800" font-size="11.5" font-weight="700" text-anchor="middle">Sampel Acak (n)</text>
+                <text x="372" y="40" fill="#9ca3af" font-size="10" text-anchor="middle">Subhimpunan Terpilih</text>
+                
+                <!-- Elemen Sampel Terpilih -->
+                <circle cx="345" cy="62" r="5.5" fill="#ff5500" />
+                <path d="M 335 78 C 335 69, 355 69, 355 78 Z" fill="#ff5500" />
+                <circle cx="395" cy="62" r="5.5" fill="#ff5500" />
+                <path d="M 385 78 C 385 69, 405 69, 405 78 Z" fill="#ff5500" />
+
+                <text x="372" y="96" fill="#fcd34d" font-size="10" font-weight="700" text-anchor="middle">Statistik Sampel</text>
+                <text x="372" y="112" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">x&#772;, s, s&sup2;, p&#770;</text>
+              </svg>
+            </div>
+            <p style="margin-top:8px;">
+              <strong>Populasi ($N$):</strong> Keseluruhan agregat objek atau individu yang menjadi fokus kajian.<br>
+              <strong>Sampel ($n$):</strong> Sebagian kecil subhimpunan ($n < N$) yang dipilih secara objektif mewakili populasi.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Parameter vs Statistic -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">5</span>
+            <span class="card-title">Parameter vs Statistik</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>Parameter</th>
+                  <th>Statistik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Makna</strong></td>
+                  <td>Ukuran numerik dari populasi</td>
+                  <td>Ukuran numerik dari sampel</td>
+                </tr>
+                <tr>
+                  <td><strong>Notasi</strong></td>
+                  <td>Huruf Yunani ($\mu $, $\sigma $, $ p$)</td>
+                  <td>Huruf Latin ($\bar{x}$, $ s $, $\hat{p}$)</td>
+                </tr>
+                <tr>
+                  <td><strong>Nilai</strong></td>
+                  <td>Konstan / Tetap (sering tak diketahui)</td>
+                  <td>Bervariasi antar sampel</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh</strong></td>
+                  <td>Rata-rata populasi ($\mu$)</td>
+                  <td>Rata-rata sampel ($\bar{x}$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Key Terminology -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">6</span>
+            <span class="card-title">Terminologi Kunci Probabilitas</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Istilah</th>
+                  <th>Definisi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Eksperimen</strong></td>
+                  <td>Proses yang menghasilkan suatu luaran pasti.</td>
+                </tr>
+                <tr>
+                  <td><strong>Luaran (Outcome)</strong></td>
+                  <td>Hasil tunggal dari suatu eksperimen.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kejadian (Event)</strong></td>
+                  <td>Himpunan dari satu atau lebih luaran.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ruang Sampel ($S$)</strong></td>
+                  <td>Himpunan seluruh kemungkinan luaran yang ada.</td>
+                </tr>
+                <tr>
+                  <td><strong>Peubah Acak</strong></td>
+                  <td>Variabel yang memetakan luaran ke bilangan real.</td>
+                </tr>
+                <tr>
+                  <td><strong>Trial</strong></td>
+                  <td>Pelaksanaan tunggal dari percobaan acak.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 7. Example Calculation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">7</span>
+            <span class="card-title">Contoh Soal: Pelemparan Dadu Seimbang</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Percobaan:</strong> Melempar 1 dadu bersisi 6 seimbang ($n(S) = 6$).</p>
+            <p>Ruang Sampel: $S = \{1, 2, 3, 4, 5, 6\}$</p>
+            <div style="display:flex;align-items:center;gap:16px;margin:10px 0;">
+              <!-- Mini Dice SVG -->
+              <svg width="44" height="44" viewBox="0 0 44 44" class="anim-float">
+                <rect x="2" y="2" width="40" height="40" rx="8" fill="rgba(255,85,0,0.18)" stroke="#ff5500" stroke-width="2" />
+                <circle cx="12" cy="12" r="3" fill="#fff" />
+                <circle cx="22" cy="22" r="3" fill="#fff" />
+                <circle cx="32" cy="32" r="3" fill="#fff" />
+                <circle cx="12" cy="32" r="3" fill="#fff" />
+                <circle cx="32" cy="12" r="3" fill="#fff" />
+              </svg>
+              <div style="font-size:13px;line-height:1.6;">
+                Kejadian $A $ (Angka Genap) = $\{2, 4, 6\}$<br>
+                Kejadian $B $ (Angka $> 4$) = $\{5, 6\}$
+              </div>
+            </div>
+            <div class="formula-box">
+              $P(A) = \frac{3}{6} = 0.5 \quad | \quad P(B) = \frac{2}{6} \approx 0.333 \quad | \quad P(1) = \frac{1}{6} \approx 0.167$
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Real-World Applications -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">8</span>
+            <span class="card-title">Penerapan di Dunia Nyata</span>
+          </div>
+          <div class="card-body">
+            <div class="app-grid">
+              <div class="app-item">
+                <i class="fa-solid fa-chart-line" style="color:var(--accent-cyan)"></i>
+                <div class="app-name">Bisnis</div>
+                <div class="app-desc">Riset pasar &amp; peramalan</div>
+              </div>
+              <div class="app-item">
+                <i class="fa-solid fa-heart-pulse" style="color:#f43f5e"></i>
+                <div class="app-name">Kesehatan</div>
+                <div class="app-desc">Uji obat &amp; studi klinis</div>
+              </div>
+              <div class="app-item">
+                <i class="fa-solid fa-coins" style="color:#eab308"></i>
+                <div class="app-name">Keuangan</div>
+                <div class="app-desc">Analisis risiko portofolio</div>
+              </div>
+              <div class="app-item">
+                <i class="fa-solid fa-gears" style="color:#06b6d4"></i>
+                <div class="app-name">Rekayasa</div>
+                <div class="app-desc">Kendali mutu industri</div>
+              </div>
+              <div class="app-item">
+                <i class="fa-solid fa-users" style="color:#a855f7"></i>
+                <div class="app-name">Sosial</div>
+                <div class="app-desc">Analisis survei publik</div>
+              </div>
+              <div class="app-item">
+                <i class="fa-solid fa-robot" style="color:var(--primary)"></i>
+                <div class="app-name">AI / ML</div>
+                <div class="app-desc">Pemodelan prediktif</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Data memberi fakta, namun Statistika membantu Anda memahami kisahnya.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 2: TIPE DATA & SKALA PENGUKURAN
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-2">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 2: Tipe Data &amp; Skala Pengukuran</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-2-data-types.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 2
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Types of Data Based on Nature -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Tipe Data Berdasarkan Sifatnya</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li><strong>Data Kualitatif (Kategorik):</strong> Menggambarkan karakteristik, mutu, atau kategori non-numerik. Dibagi menjadi skala <em>Nominal</em> dan <em>Ordinal</em>.<br>
+              <span style="color:#94a3b8;">Contoh: Gender, warna, golongan darah, tingkat kepuasan.</span></li>
+              <li><strong>Data Kuantitatif (Numerik):</strong> Mewakili nilai-nilai kuantitatif yang dapat dihitung atau diukur secara matematis. Dibagi menjadi <em>Diskrit</em> dan <em>Kontinu</em>.<br>
+              <span style="color:#94a3b8;">Contoh: Usia, tinggi badan, berat badan, suhu, penghasilan.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Types of Data Based on Values -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Tipe Data Kuantitatif: Diskrit vs Kontinu</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li><strong>Data Diskrit:</strong> Hanya memiliki nilai tertentu dan terpisah (biasanya bilangan bulat cacah). Diperoleh dari proses <strong>menghitung (counting)</strong>.<br>
+              <span style="color:#94a3b8;">Contoh: Jumlah mahasiswa di kelas, banyak mobil di parkiran.</span></li>
+              <li><strong>Data Kontinu:</strong> Dapat bernilai berapa pun di dalam suatu selang kontinu (bisa bilangan desimal tak hingga). Diperoleh dari proses <strong>mengukur (measurement)</strong>.<br>
+              <span style="color:#94a3b8;">Contoh: Berat badan ($65.4\text{ kg}$), waktu tempuh, tinggi, suhu.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Levels of Measurement -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Empat Skala Pengukuran Data (Levels of Measurement)</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th style="width:120px;">Skala</th>
+                  <th>Deskripsi</th>
+                  <th>Karakteristik Kunci</th>
+                  <th>Contoh Nyata</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color:var(--accent-cyan)">Nominal</strong></td>
+                  <td>Mengkategorikan data ke dalam kelompok terpisah tanpa ada tingkatan hierarki.</td>
+                  <td>Hanya label pembeda, urutan tidak berlaku, operasi hitung tidak bermakna.</td>
+                  <td>Jenis kelamin (Pria/Wanita), Golongan darah (A, B, AB, O), Nama kota.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color:#4ade80">Ordinal</strong></td>
+                  <td>Mengkategorikan data dengan urutan logis atau peringkat (ranking) bermakna.</td>
+                  <td>Ada urutan, tetapi selisih antar peringkat tidak sama atau tidak terukur pasti.</td>
+                  <td>Tingkat kepuasan (Rendah, Sedang, Tinggi), Jenjang pendidikan, Ranking kelas.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color:#fcd34d">Interval</strong></td>
+                  <td>Data numerik dengan jarak atau interval yang sama, namun <em>tidak memiliki nol mutlak</em>.</td>
+                  <td>Nilai $0$ tidak berarti ketiadaan atribut (hanya titik referensi buatan).</td>
+                  <td>Suhu ($0^\circ\text{C}$ bukan ketiadaan panas), Tahun masehi, Skor IQ.</td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--primary)">Rasio</strong></td>
+                  <td>Data numerik dengan interval seragam dan <em>memiliki nilai nol mutlak (true zero)</em>.</td>
+                  <td>Nilai $0$ berarti nihil sama sekali; rasio perbandingan matematika berlaku.</td>
+                  <td>Tinggi badan ($0\text{ cm} = \text{nihil}$), Berat, Usia, Pendapatan, Jarak.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Structured vs Semi vs Unstructured -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Format Data Komputasi Modern</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Tipe Data</th>
+                  <th>Format / Karakter</th>
+                  <th>Contoh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Terstruktur</strong></td>
+                  <td>Tersimpan rapi dalam baris dan kolom tabel dengan skema baku.</td>
+                  <td>Basis data SQL (PostgreSQL, MySQL), Lembar kerja Excel.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semi-terstruktur</strong></td>
+                  <td>Tidak memiliki skema tabel kaku, namun menggunakan tag/kunci penanda.</td>
+                  <td>File JSON, XML, log server, payload REST API.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tidak Terstruktur</strong></td>
+                  <td>Tidak memiliki skema format yang telah ditentukan sebelumnya.</td>
+                  <td>Teks dokumen PDF, file citra gambar, audio, rekaman video.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Key Takeaways -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">5</span>
+            <span class="card-title">Kaidah Pemilihan Metode Statistik</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li>Skala pengukuran menentukan uji statistik yang sah: Skala Nominal &amp; Ordinal dianalisis dengan <strong>Statistika Non-Parametrik</strong>.</li>
+              <li>Skala Interval &amp; Rasio memungkinkan perhitungan Mean, Standar Deviasi, dan <strong>Statistika Parametrik</strong> (seperti Uji-t, ANOVA, Regresi).</li>
+              <li>Kesalahan mengidentifikasi skala data berisiko menghasilkan kesimpulan inferensi yang bias dan tidak valid.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Tipe Data yang Tepat &rarr; Analisis yang Tepat &rarr; Keputusan yang Lebih Baik.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 3: STATISTIKA DESKRIPTIF
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-3">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 3: Statistika Deskriptif</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-3-descriptive.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 3
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Central Tendency -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Ukuran Pemusatan Data (Measures of Central Tendency)</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Ukuran</th>
+                  <th>Formula Matematis</th>
+                  <th>Karakteristik &amp; Sifat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mean (Rata-rata)</strong></td>
+                  <td>$\bar{x} = \frac{\sum_{i=1}^n x_i}{n}$</td>
+                  <td>Menjumlahkan seluruh nilai dibagi $n$. <em>Sensitif terhadap pencilan (outliers).</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Median (Nilai Tengah)</strong></td>
+                  <td>Posisi $\frac{n+1}{2}$ (terurut)</td>
+                  <td>Titik tengah saat data diurutkan. <em>Kuat (robust) terhadap pencilan ekstrem.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Modus (Nilai Terbanyak)</strong></td>
+                  <td>Frekuensi kemunculan tertinggi</td>
+                  <td>Nilai yang paling sering muncul. Sangat berguna untuk data kategorik.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Dispersion -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Ukuran Penyebaran Data (Measures of Dispersion)</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Ukuran</th>
+                  <th>Formula Matematis</th>
+                  <th>Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Rentang (Range)</strong></td>
+                  <td>$\text{Range} = \text{Max} - \text{Min}$</td>
+                  <td>Selisih nilai terbesar dan terkecil.</td>
+                </tr>
+                <tr>
+                  <td><strong>Varians Sampel ($s^2$)</strong></td>
+                  <td>$s^2 = \frac{\sum (x_i - \bar{x})^2}{n - 1}$</td>
+                  <td>Rata-rata deviasi kuadrat terhadap rata-rata ($df = n-1$).</td>
+                </tr>
+                <tr>
+                  <td><strong>Standar Deviasi ($s$)</strong></td>
+                  <td>$s = \sqrt{s^2}$</td>
+                  <td>Akar kuadrat varians, satuannya sama dengan data asli.</td>
+                </tr>
+                <tr>
+                  <td><strong>Jangkauan Kuartil (IQR)</strong></td>
+                  <td>$\text{IQR} = Q_3 - Q_1$</td>
+                  <td>Rentang $50\%$ data di tengah, kebal terhadap pencilan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Worked Example Calculation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Contoh Perhitungan Numerik</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Kumpulan Data:</strong> $3, 5, 7, 8, 10$ (dengan $ n = 5$)</p>
+            <div class="solution-box">
+              <span class="solution-label">Langkah Penyelesaian:</span>
+              - <strong>Mean:</strong> $\bar{x} = \frac{3+5+7+8+10}{5} = \frac{33}{5} = 6.6$<br>
+              - <strong>Median:</strong> Data tengah urut = $7$<br>
+              - <strong>Modus:</strong> Tidak ada modus (seluruh nilai unik)<br>
+              - <strong>Rentang:</strong> $10 - 3 = 7$<br>
+              - <strong>Varians ($s^2$):</strong> $\frac{(3-6.6)^2 + (5-6.6)^2 + (7-6.6)^2 + (8-6.6)^2 + (10-6.6)^2}{5-1} = \frac{23.2}{4} = 5.8$<br>
+              - <strong>Standar Deviasi ($s $):</strong> $\sqrt{5.8} \approx 2.41$
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Quartiles & Box Plot Diagram -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Kuartil &amp; Diagram Kotak Garis (Box Plot)</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 460 102" style="max-height:96px;">
+                <!-- Axis line -->
+                <line x1="40" y1="45" x2="420" y2="45" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                <!-- Whisker Kiri -->
+                <line x1="60" y1="35" x2="60" y2="55" stroke="#9ca3af" stroke-width="2" />
+                <line x1="60" y1="45" x2="150" y2="45" stroke="#9ca3af" stroke-width="1.8" />
+                <text x="60" y="70" fill="#9ca3af" font-size="12" text-anchor="middle">Min</text>
+                <!-- Box Q1 - Q3 -->
+                <rect x="150" y="22" width="180" height="46" rx="4" fill="rgba(0,210,255,0.12)" stroke="#00d2ff" stroke-width="1.8" />
+                <!-- Median Line Q2 -->
+                <line x1="230" y1="22" x2="230" y2="68" stroke="#f59e0b" stroke-width="2.5" />
+                <text x="150" y="16" fill="#00d2ff" font-size="12" font-weight="700" text-anchor="middle">Q1 (25%)</text>
+                <text x="230" y="16" fill="#fcd34d" font-size="12" font-weight="700" text-anchor="middle">Median Q2</text>
+                <text x="330" y="16" fill="#00d2ff" font-size="12" font-weight="700" text-anchor="middle">Q3 (75%)</text>
+                <!-- Whisker Kanan -->
+                <line x1="330" y1="45" x2="400" y2="45" stroke="#9ca3af" stroke-width="1.8" />
+                <line x1="400" y1="35" x2="400" y2="55" stroke="#9ca3af" stroke-width="2" />
+                <text x="400" y="70" fill="#9ca3af" font-size="12" text-anchor="middle">Max</text>
+                <!-- IQR Label -->
+                <path d="M 150 74 L 150 77 L 330 77 L 330 74" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" />
+                <text x="240" y="94" fill="#cbd5e1" font-size="11.5" text-anchor="middle">IQR = Q3 - Q1 (50% Data Tengah)</text>
+              </svg>
+            </div>
+            <p style="margin-top:6px;">
+              Box Plot merangkum <em>Five-Number Summary</em>: Nilai Minimum, Kuartil 1 ($Q_1$), Median ($ Q_2$), Kuartil 3 ($ Q_3$), dan Nilai Maksimum.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Ringkas data hari ini untuk mengambil keputusan yang lebih baik esok hari.&rdquo;
+      </div>
+    </div>
+  </section>
+  <!-- ==========================================
+       TOPIK 4: REPRESENTASI & DISTRIBUSI DATA
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-4">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 4: Representasi &amp; Distribusi Data</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-4-representation.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 4
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Why Data Representation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Mengapa Representasi Data Penting?</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li>Meringkas data bervolume besar menjadi bentuk visual yang intuitif dan mudah dipahami.</li>
+              <li>Memperjelas deteksi pola tersembunyi, tren perubahan berkala, dan anomali/pencilan.</li>
+              <li>Mendukung pembuat kebijakan dalam merumuskan keputusan strategis berbasis data.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Frequency Distribution Table -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Tabel Distribusi Frekuensi Data Berkelompok</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Interval Kelas</th>
+                  <th>Frekuensi ($f$)</th>
+                  <th>Frekuensi Kumulatif ($cf$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$0 - 10$</td>
+                  <td>$5$</td>
+                  <td>$5$</td>
+                </tr>
+                <tr>
+                  <td>$10 - 20$</td>
+                  <td>$8$</td>
+                  <td>$13$</td>
+                </tr>
+                <tr>
+                  <td>$20 - 30$</td>
+                  <td>$12$</td>
+                  <td>$25$</td>
+                </tr>
+                <tr>
+                  <td>$30 - 40$</td>
+                  <td>$7$</td>
+                  <td>$32$</td>
+                </tr>
+                <tr>
+                  <td>$40 - 50$</td>
+                  <td>$3$</td>
+                  <td>$35$ (Total $ N$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Graphical Representation -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Representasi Grafis Utama Data Statistik</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 850 145" style="max-height:165px;width:100%;">
+                <!-- 1. Histogram -->
+                <g transform="translate(12, 6)">
+                  <rect x="0" y="0" width="155" height="132" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+                  <text x="77" y="20" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Histogram</text>
+                  <!-- bars touching -->
+                  <rect x="22" y="70" width="22" height="35" fill="rgba(0,210,255,0.5)" />
+                  <rect x="44" y="46" width="22" height="59" fill="rgba(0,210,255,0.7)" />
+                  <rect x="66" y="32" width="22" height="73" fill="rgba(0,210,255,0.9)" />
+                  <rect x="88" y="58" width="22" height="47" fill="rgba(0,210,255,0.7)" />
+                  <rect x="110" y="80" width="22" height="25" fill="rgba(0,210,255,0.5)" />
+                  <line x1="16" y1="105" x2="138" y2="105" stroke="#94a3b8" stroke-width="1.2" />
+                  <text x="77" y="122" fill="#9ca3af" font-size="11" text-anchor="middle">Data Kontinu (Rapat)</text>
+                </g>
+
+                <!-- 2. Bar Chart -->
+                <g transform="translate(179, 6)">
+                  <rect x="0" y="0" width="155" height="132" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+                  <text x="77" y="20" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Diagram Batang</text>
+                  <!-- separate bars -->
+                  <rect x="24" y="58" width="18" height="47" fill="#f43f5e" rx="3" />
+                  <rect x="52" y="38" width="18" height="67" fill="#38bdf8" rx="3" />
+                  <rect x="80" y="28" width="18" height="77" fill="#fbbf24" rx="3" />
+                  <rect x="108" y="64" width="18" height="41" fill="#4ade80" rx="3" />
+                  <line x1="16" y1="105" x2="138" y2="105" stroke="#94a3b8" stroke-width="1.2" />
+                  <text x="77" y="122" fill="#9ca3af" font-size="11" text-anchor="middle">Data Kategorik (Terpisah)</text>
+                </g>
+
+                <!-- 3. Pie Chart -->
+                <g transform="translate(346, 6)">
+                  <rect x="0" y="0" width="155" height="132" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+                  <text x="77" y="20" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Diagram Lingkaran</text>
+                  <circle cx="77" cy="65" r="32" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="80 201" />
+                  <circle cx="77" cy="65" r="32" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="60 201" stroke-dashoffset="-80" />
+                  <circle cx="77" cy="65" r="32" fill="none" stroke="#4ade80" stroke-width="18" stroke-dasharray="61 201" stroke-dashoffset="-140" />
+                  <text x="77" y="122" fill="#9ca3af" font-size="11" text-anchor="middle">Proporsi Kategori (100%)</text>
+                </g>
+
+                <!-- 4. Line Chart -->
+                <g transform="translate(513, 6)">
+                  <rect x="0" y="0" width="155" height="132" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+                  <text x="77" y="20" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Grafik Garis</text>
+                  <polyline points="22,86 48,68 76,76 104,42 130,52" fill="none" stroke="#a855f7" stroke-width="2.2" class="anim-draw-line" />
+                  <circle cx="22" cy="86" r="3.5" fill="#a855f7" />
+                  <circle cx="48" cy="68" r="3.5" fill="#a855f7" />
+                  <circle cx="76" cy="76" r="3.5" fill="#a855f7" />
+                  <circle cx="104" cy="42" r="3.5" fill="#a855f7" />
+                  <circle cx="130" cy="52" r="3.5" fill="#a855f7" />
+                  <line x1="16" y1="105" x2="138" y2="105" stroke="#94a3b8" stroke-width="1.2" />
+                  <text x="77" y="122" fill="#9ca3af" font-size="11" text-anchor="middle">Tren Deret Waktu</text>
+                </g>
+
+                <!-- 5. Box Plot -->
+                <g transform="translate(680, 6)">
+                  <rect x="0" y="0" width="158" height="132" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" />
+                  <text x="79" y="20" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Diagram Box Plot</text>
+                  <line x1="20" y1="65" x2="138" y2="65" stroke="#9ca3af" stroke-width="1.6" />
+                  <rect x="46" y="46" width="66" height="38" rx="4" fill="rgba(255,85,0,0.2)" stroke="#ff5500" stroke-width="1.8" />
+                  <line x1="76" y1="46" x2="76" y2="84" stroke="#fff" stroke-width="2.2" />
+                  <line x1="20" y1="55" x2="20" y2="75" stroke="#9ca3af" stroke-width="2" />
+                  <line x1="138" y1="55" x2="138" y2="75" stroke="#9ca3af" stroke-width="2" />
+                  <text x="79" y="122" fill="#9ca3af" font-size="11" text-anchor="middle">5-Number Summary</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Visualisasi yang tepat mengubah kompleksitas data menjadi wawasan yang bermakna.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 5: DASAR TEORI PELUANG
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-5">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 5: Dasar Teori Peluang</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-5-probability-basics.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 5
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Probability Concept & Formula -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Rumus Dasar Probabilitas Klasik</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-box">
+              $P(A) = \frac{\text{Jumlah Luaran yang Menguntungkan } n(A)}{\text{Jumlah Seluruh Kemungkinan Luaran } n(S)}$
+            </div>
+            <ul class="note-bullets">
+              <li>Probabilitas mengukur peluang terjadinya suatu peristiwa: $0 \le P(A) \le 1$.</li>
+              <li>$P(A) = 0$ menandakan kejadian mustahil terjadi (contoh: muncul angka 7 pada dadu biasa).</li>
+              <li>$P(A) = 1$ menandakan kejadian pasti terjadi (contoh: muncul angka $\le 6$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Types of Events -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Klasifikasi Tipe Kejadian</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Tipe Kejadian</th>
+                  <th>Karakteristik &amp; Sifat</th>
+                  <th>Notasi / Rumus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kejadian Pasti</strong></td>
+                  <td>Selalu terjadi dalam setiap percobaan.</td>
+                  <td>$P(A) = 1$</td>
+                </tr>
+                <tr>
+                  <td><strong>Kejadian Mustahil</strong></td>
+                  <td>Tidak mungkin pernah terjadi.</td>
+                  <td>$P(A) = 0$</td>
+                </tr>
+                <tr>
+                  <td><strong>Saling Lepas (Disjoint)</strong></td>
+                  <td>Dua kejadian tidak dapat terjadi bersamaan.</td>
+                  <td>$P(A \cap B) = 0$</td>
+                </tr>
+                <tr>
+                  <td><strong>Kejadian Komplemen</strong></td>
+                  <td>Peristiwa terjadinya bukan kejadian $A$.</td>
+                  <td>$P(\bar{A}) = 1 - P(A)$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Venn Diagrams -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Representasi Diagram Venn Interaksi Dua Kejadian</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 850 150" style="max-height:165px;width:100%;">
+                <defs>
+                  <clipPath id="clipVennBox2">
+                    <circle cx="396" cy="65" r="34" />
+                  </clipPath>
+                </defs>
+
+                <!-- 1. Mutually Exclusive -->
+                <g transform="translate(12, 6)">
+                  <rect x="0" y="0" width="265" height="138" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" />
+                  <text x="132" y="24" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Saling Lepas (Mutually Exclusive)</text>
+                  <circle cx="85" cy="65" r="30" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
+                  <text x="85" y="70" fill="#fff" font-size="13.5" font-weight="800" text-anchor="middle">A</text>
+                  <circle cx="180" cy="65" r="30" fill="rgba(244,63,94,0.22)" stroke="#f43f5e" stroke-width="2" />
+                  <text x="180" y="70" fill="#fff" font-size="13.5" font-weight="800" text-anchor="middle">B</text>
+                  <text x="132" y="112" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">A &cap; B = &empty;</text>
+                  <text x="132" y="128" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle">P(A &cup; B) = P(A) + P(B)</text>
+                </g>
+
+                <!-- 2. Overlapping Events -->
+                <g transform="translate(292, 6)">
+                  <rect x="0" y="0" width="265" height="138" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" />
+                  <text x="132" y="24" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Beririsan (Overlapping Events)</text>
+                  <!-- Lingkaran A -->
+                  <circle cx="104" cy="65" r="34" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2" />
+                  <!-- Lingkaran B -->
+                  <circle cx="160" cy="65" r="34" fill="rgba(244,63,94,0.2)" stroke="#f43f5e" stroke-width="2" />
+                  <!-- Irisan A cap B via clipPath -->
+                  <circle cx="160" cy="65" r="34" fill="rgba(168,85,247,0.7)" clip-path="url(#clipVennBox2)" />
+                  <text x="80" y="70" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">A</text>
+                  <text x="184" y="70" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">B</text>
+                  <text x="132" y="112" fill="#c084fc" font-size="11" font-weight="700" text-anchor="middle">A &cap; B &ne; &empty;</text>
+                  <text x="132" y="128" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">P(A &cup; B) = P(A) + P(B) &minus; P(A &cap; B)</text>
+                </g>
+
+                <!-- 3. Complementary Event -->
+                <g transform="translate(572, 6)">
+                  <rect x="0" y="0" width="265" height="138" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" />
+                  <text x="132" y="24" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Kejadian Komplemen (Complement)</text>
+                  <text x="18" y="38" fill="#94a3b8" font-size="12" font-weight="700">S</text>
+                  <circle cx="110" cy="66" r="30" fill="rgba(255,85,0,0.25)" stroke="#ff5500" stroke-width="2" />
+                  <text x="110" y="71" fill="#fff" font-size="13.5" font-weight="800" text-anchor="middle">A</text>
+                  <text x="184" y="62" fill="#fcd34d" font-size="14" font-weight="800">A&#772; (A')</text>
+                  <text x="132" y="112" fill="#fcd34d" font-size="11" font-weight="700" text-anchor="middle">P(A&#772;) = 1 &minus; P(A)</text>
+                  <text x="132" y="128" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle">P(A) + P(A&#772;) = 1</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Worked Example: Two Dice -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Contoh Soal: Pelemparan Dua Dadu</span>
+          </div>
+          <div class="card-body">
+            <p>Dua dadu seimbang dilempar bersamaan ($n(S) = 6 \times 6 = 36$). Hitung peluang jumlah kedua mata dadu bernilai $7$!</p>
+            <div class="solution-box">
+              <span class="solution-label">Penyelesaian:</span>
+              Luaran berjumlah 7: $\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\} \Rightarrow n(A) = 6$<br>
+              <strong>Peluang:</strong> $P(\text{Jumlah } 7) = \frac{6}{36} = \frac{1}{6} \approx 0.167$
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Real-World Applications -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">5</span>
+            <span class="card-title">Penerapan Riil Teori Peluang</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li><strong>Industri Asuransi:</strong> Mengestimasi risiko klaim kecelakaan untuk menetapkan premi yang seimbang dan berkelanjutan.</li>
+              <li><strong>Riset Pasar &amp; Survei:</strong> Memprediksi tingkat konversi konsumen terhadap peluncuran produk baru.</li>
+              <li><strong>Meteorologi / Cuaca:</strong> Menghitung peluang presipitasi curah hujan harian berdasarkan variabel iklim.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Teori peluang membantu kita mengambil keputusan lebih baik di tengah ketidakpastian dunia.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 6: PELUANG BERSYARAT
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-6">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 6: Peluang Bersyarat</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-6-conditional-probability.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 6
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. What is Conditional Probability? -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Definisi &amp; Formula Peluang Bersyarat</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Peluang Bersyarat $P(A|B)$</strong> adalah peluang terjadinya peristiwa $ A $ dengan syarat peristiwa $ B$ telah dipastikan terjadi sebelumnya.</p>
+            <div class="formula-box">
+              $P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad \text{dengan } P(B) > 0$
+            </div>
+            <ul class="note-bullets">
+              <li>Peristiwa $B $ bertindak mempersempit ruang sampel awal menjadi ruang sampel tereduksi $ B$.</li>
+              <li>Membantu memperbarui prediksi risiko saat informasi tambahan telah terungkap.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Venn Diagram Representation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Representasi Diagram Venn</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 460 142" style="max-height:138px;width:100%;">
+                <defs>
+                  <clipPath id="clipVennA6">
+                    <circle cx="128" cy="68" r="38" />
+                  </clipPath>
+                </defs>
+                <!-- Ruang Sampel S Luar -->
+                <rect x="10" y="8" width="440" height="126" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+                <text x="24" y="27" fill="#94a3b8" font-size="11.5" font-weight="700">S (Ruang Sampel)</text>
+
+                <!-- Lingkaran Himpunan A (Biru) -->
+                <circle cx="128" cy="68" r="38" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2" />
+                <text x="106" y="73" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">A</text>
+
+                <!-- Lingkaran Himpunan B (Merah Muda/Rose) -->
+                <circle cx="188" cy="68" r="38" fill="rgba(244,63,94,0.22)" stroke="#f43f5e" stroke-width="2" />
+                <text x="210" y="73" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">B</text>
+
+                <!-- Irisan A cap B via clipPath -->
+                <circle cx="188" cy="68" r="38" fill="rgba(168,85,247,0.7)" clip-path="url(#clipVennA6)" />
+
+                <!-- Panah Menunjuk ke Irisan A cap B -->
+                <path d="M 158 116 L 158 92" fill="none" stroke="#c084fc" stroke-width="1.6" />
+                <polygon points="158,88 154,96 162,96" fill="#c084fc" />
+                <text x="158" y="127" fill="#c084fc" font-size="11" font-weight="700" text-anchor="middle">A &cap; B (Irisan)</text>
+
+                <!-- Panel Keterangan Samping (Di dalam Border) -->
+                <rect x="250" y="24" width="186" height="96" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+                <text x="262" y="44" fill="#38bdf8" font-size="11" font-weight="700">Peluang Bersyarat P(A|B):</text>
+                <text x="262" y="62" fill="#cbd5e1" font-size="10.5">&bull; Ruang sampel dipersempit</text>
+                <text x="270" y="76" fill="#f43f5e" font-size="10.5" font-weight="600">menjadi himpunan B</text>
+                <text x="262" y="96" fill="#e2e8f0" font-size="10.5">&bull; Rasio: luas A&cap;B thd B</text>
+                <text x="270" y="110" fill="#c084fc" font-size="10" font-weight="600">P(A|B) = P(A&cap;B) / P(B)</text>
+              </svg>
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:2px;">
+              Peluang bersyarat $P(A|B)$ adalah rasio luas irisan $A \cap B$ terhadap keseluruhan area himpunan $B$.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Key Properties -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Aturan &amp; Sifat Kunci</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Kaidah</th>
+                  <th>Formula</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Aturan Perkalian</strong></td>
+                  <td>$P(A \cap B) = P(A \mid B) \times P(B) = P(B \mid A) \times P(A)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Aturan Rantai</strong></td>
+                  <td>$P(A \cap B \cap C) = P(A) \times P(B \mid A) \times P(C \mid A \cap B)$</td>
+                </tr>
+                <tr>
+                  <td><strong>Independensi</strong></td>
+                  <td>Jika $A $ dan $ B $ saling bebas: $ P(A \mid B) = P(A) \Longleftrightarrow P(A \cap B) = P(A)P(B)$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Worked Example: Card Draw -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Contoh Soal: Kartu Bridge</span>
+          </div>
+          <div class="card-body">
+            <p>Dari setumpuk 52 kartu diambil 1 kartu dan diketahui kartu tersebut adalah King ($B $). Berapa peluang kartu tersebut adalah King Hati ($ A$)?</p>
+            <div class="solution-box">
+              <span class="solution-label">Penyelesaian:</span>
+              - $P(B) = P(\text{King}) = \frac{4}{52}$<br>
+              - $P(A \cap B) = P(\text{King Hati}) = \frac{1}{52}$<br>
+              <strong>Peluang Bersyarat:</strong><br>
+              $$P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{1/52}{4/52} = \frac{1}{4} = 0.25$$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Peluang bersyarat memungkinkan kita memutakhirkan keputusan saat informasi baru tersedia.&rdquo;
+      </div>
+    </div>
+  </section>
+  <!-- ==========================================
+       TOPIK 7: TEOREMA BAYES
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-7">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 7: Teorema Bayes</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-7-bayes-theorem.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 7
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. What is Bayes' Theorem -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Konsep Pembaruan Teorema Bayes</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Teorema Bayes</strong> adalah prinsip dasar inferensi probabilitas yang digunakan untuk <em>memperbarui peluang awal suatu sebab</em> setelah bukti/fakta empiris baru diobservasi.</p>
+            <div class="formula-box formula-box-purple">
+              $P(A \mid B) = \frac{P(B \mid A) \times P(A)}{P(B)}$
+            </div>
+            <ul class="note-bullets">
+              <li>Digunakan secara luas pada sistem klasifikasi spam, diagnosis uji medis, hingga estimasi parameter Machine Learning.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Terminology Breakdown -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Empat Komponen Kunci Teorema Bayes</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Komponen</th>
+                  <th>Simbol</th>
+                  <th>Makna Konseptual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prior</strong></td>
+                  <td>$P(A)$</td>
+                  <td>Keyakinan awal atas hipotesis sebelum bukti diobservasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Likelihood</strong></td>
+                  <td>$P(B \mid A)$</td>
+                  <td>Peluang mengamati bukti jika hipotesis benar.</td>
+                </tr>
+                <tr>
+                  <td><strong>Posterior</strong></td>
+                  <td>$P(A \mid B)$</td>
+                  <td>Peluang mutakhir hipotesis setelah bukti terverifikasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Evidence</strong></td>
+                  <td>$P(B)$</td>
+                  <td>Total probabilitas mengamati bukti (Hukum Peluang Total).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Total Probability Law -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Hukum Peluang Total (Penyebut Bayes)</span>
+          </div>
+          <div class="card-body">
+            <p>Bukti $B $ dapat terjadi melalui dua skenario yang saling lepas: saat $ A $ terjadi, atau saat komplemen $ A $ ($\bar{A}$) terjadi:</p>
+            <div class="formula-box">
+              $P(B) = P(B \mid A) \times P(A) + P(B \mid \bar{A}) \times P(\bar{A})$
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:4px;">
+              Dengan menggabungkan hukum ini, Teorema Bayes menjadi: 
+              $$P(A \mid B) = \frac{P(B \mid A)P(A)}{P(B \mid A)P(A) + P(B \mid \bar{A})P(\bar{A})}$$
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Worked Example: Medical Testing -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Contoh Kasus 1: Pengujian Penyakit Medis</span>
+          </div>
+          <div class="card-body">
+            <p>Suatu penyakit langka menginfeksi $1\%$ populasi ($ P(D) = 0.01$). Alat uji memiliki sensitivitas $98\%$ ($ P(+\mid D) = 0.98$) dan false positive rate $5\%$ ($ P(+\mid \bar{D}) = 0.05$).</p>
+            <div class="solution-box">
+              <span class="solution-label">Penyelesaian:</span>
+              Berapa peluang seseorang benar sakit jika hasil tesnya positif ($P(D\mid +)$)?<br>
+              $$P(D \mid +) = \frac{0.98 \times 0.01}{(0.98 \times 0.01) + (0.05 \times 0.99)} = \frac{0.0098}{0.0098 + 0.0495} \approx 0.165 = 16.5\%$$
+              <span style="color:#fcd34d;font-size:12px;">Meskipun tes positif, peluang sakit hanya sekitar 16.5% karena penyakit sangat langka!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Worked Example: Spam Detection -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">5</span>
+            <span class="card-title">Contoh Kasus 2: Filter Email Spam</span>
+          </div>
+          <div class="card-body">
+            <p>Peluang email spam adalah $20\%$ ($ P(S) = 0.20$). Kata &ldquo;Hadiah&rdquo; muncul pada $90\%$ spam ($ P(W\mid S) = 0.90$) dan $5\%$ bukan-spam ($ P(W\mid \bar{S}) = 0.05$).</p>
+            <div class="solution-box">
+              <span class="solution-label">Penyelesaian:</span>
+              Berapa peluang email adalah spam jika memuat kata tersebut?<br>
+              $$P(S \mid W) = \frac{0.90 \times 0.20}{(0.90 \times 0.20) + (0.05 \times 0.80)} = \frac{0.18}{0.18 + 0.04} \approx 0.818 = 81.8\%$$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Teorema Bayes membimbing kita mengambil keputusan rasional berlandaskan informasi baru.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CHECKPOINT: EVALUASI TENGAH SEMESTER
+       ========================================== -->
+  <section class="checkpoint-card reveal" id="checkpoint-uts">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+      <div style="width:48px;height:48px;border-radius:14px;background:rgba(168,85,247,0.2);color:#c084fc;display:inline-flex;align-items:center;justify-content:center;font-size:24px;">
+        <i class="fa-solid fa-pencil"></i>
+      </div>
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#c084fc;">Evaluasi Tengah Semester</span>
+        <h2 style="font-size:22px;font-weight:800;color:#fff;margin:0;">Minggu 7 (W7: Kuis I) &amp; Minggu 8 (W8: Ujian Tengah Semester)</h2>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-sub);line-height:1.7;margin-bottom:20px;">
+      Selamat! Anda telah menyelesaikan separuh pertama kurikulum perkuliahan (Topik 1 hingga Topik 7). Tahap ini menguji kompetensi dasar statistika deskriptif, ruang sampel, probabilitas klasik, dan Teorema Bayes:
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px;">
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(168,85,247,0.25);border-radius:16px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#c084fc;font-size:14px;">W7: Kuis I (Bobot 10%)</strong>
+          <span style="padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(168,85,247,0.15);color:#c084fc">Formatif</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0;line-height:1.6">
+          Ujian formatif mandiri mencakup perhitungan statistika deskriptif, aturan penjumlahan/perkalian, peluang bersyarat, dan penerapan Teorema Bayes pada pengujian medis.
+        </p>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,85,0,0.3);border-radius:16px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:var(--primary);font-size:14px;">W8: UTS (Bobot 30%)</strong>
+          <span style="padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(255,85,0,0.15);color:var(--primary)">Sumatif Utama</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0;line-height:1.6">
+          Ujian Tengah Semester resmi terintegrasi sistem akademik. Mengukur pemahaman konseptual mendalam dan keterampilan analitis data mentah menjadi keputusan ilmiah.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 8: PEUBAH ACAK (RANDOM VARIABLES)
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-8">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 8: Peubah Acak (Random Variables)</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-8-random-variables.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 8
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. What is Random Variable -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Definisi Peubah Acak</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Peubah Acak (Random Variable) $X $</strong> adalah fungsi bernilai riil yang memetakan setiap elemen luaran dalam ruang sampel $ S $ ke suatu bilangan riil: $ X: S \to \mathbb{R}$.</p>
+            <ul class="note-bullets">
+              <li>Mengubah fenomena acak dunia nyata (misal: lempar koin, cuaca) menjadi angka terukur.</li>
+              <li>Dibagi menjadi dua kelompok mendasar: <strong>Diskrit</strong> dan <strong>Kontinu</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Discrete vs Continuous -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Peubah Acak Diskrit vs Kontinu</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Karakteristik</th>
+                  <th>Diskrit</th>
+                  <th>Kontinu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nilai yang diambil</strong></td>
+                  <td>Bilangan terbilang (cacah/bulat)</td>
+                  <td>Selang bilangan riil kontinu</td>
+                </tr>
+                <tr>
+                  <td><strong>Fungsi Peluang</strong></td>
+                  <td>Fungsi Massa Peluang (PMF)</td>
+                  <td>Fungsi Kepekatan Peluang (PDF)</td>
+                </tr>
+                <tr>
+                  <td><strong>Peluang di satu titik</strong></td>
+                  <td>$P(X = x) \ge 0$</td>
+                  <td>$P(X = x) = 0$</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh</strong></td>
+                  <td>Banyaknya cacat barang produksi</td>
+                  <td>Waktu tunggu antrean bank, suhu</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. PMF vs PDF -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">PMF (Diskrit) vs PDF (Kontinu)</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-box">
+              <strong>PMF:</strong> $0 \le P(X=x) \le 1 \quad \text{dan} \quad \sum_{x} P(X=x) = 1$
+            </div>
+            <div class="formula-box formula-box-cyan">
+              <strong>PDF:</strong> $f(x) \ge 0 \quad \text{dan} \quad \int_{-\infty}^{\infty} f(x) dx = 1$
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:6px;">
+              Pada peubah acak kontinu, peluang dihitung sebagai luas daerah di bawah kurva: 
+              $$P(a \le X \le b) = \int_{a}^{b} f(x) dx$$
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Expected Value & Variance -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Nilai Harapan $E(X)$ &amp; Varians $\text{Var}(X)$</span>
+          </div>
+          <div class="card-body">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Besaran</th>
+                  <th>Kasus Diskrit</th>
+                  <th>Kasus Kontinu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nilai Harapan $E(X)$</strong></td>
+                  <td>$\mu = \sum x \cdot P(X=x)$</td>
+                  <td>$\mu = \int_{-\infty}^{\infty} x \cdot f(x) dx$</td>
+                </tr>
+                <tr>
+                  <td><strong>Varians $\text{Var}(X)$</strong></td>
+                  <td>$\sum (x - \mu)^2 P(X=x)$</td>
+                  <td>$\int_{-\infty}^{\infty} (x - \mu)^2 f(x) dx$</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size:12px;color:#94a3b8;margin-top:6px;">
+              Formula alternatif varians: $\text{Var}(X) = E(X^2) - [E(X)]^2$.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Peubah acak mengubah ketidakpastian peristiwa dunia nyata menjadi nilai numerik yang terukur.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 9: DISTRIBUSI PELUANG TEORETIS UTAMA
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-9">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 9: Distribusi Peluang Teoretis Utama</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-9-common-distributions.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 9
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Bernoulli -->
+        <div class="note-card col-4">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Distribusi Bernoulli</span>
+          </div>
+          <div class="card-body">
+            <p>Percobaan tunggal biner: sukses ($1$) dengan peluang $ p $, atau gagal ($0$) dengan peluang $1-p$.</p>
+            <div class="formula-box">
+              $P(X=x) = p^x (1-p)^{1-x}, \quad x \in \{0, 1\}$
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">$E(X) = p, \quad \text{Var}(X) = p(1-p)$</p>
+          </div>
+        </div>
+
+        <!-- 2. Binomial -->
+        <div class="note-card col-4">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Distribusi Binomial</span>
+          </div>
+          <div class="card-body">
+            <p>Banyaknya $k $ sukses dalam $ n $ percobaan Bernoulli yang independen dengan peluang sukses $ p$.</p>
+            <div class="formula-box formula-box-cyan">
+              $P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}$
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">$E(X) = np, \quad \text{Var}(X) = np(1-p)$</p>
+          </div>
+        </div>
+
+        <!-- 3. Poisson -->
+        <div class="note-card col-4">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Distribusi Poisson</span>
+          </div>
+          <div class="card-body">
+            <p>Banyaknya kejadian langka yang terjadi dalam selang waktu atau area tertentu dengan laju rata-rata $\lambda$.</p>
+            <div class="formula-box formula-box-purple">
+              $P(X=k) = \frac{e^{-\lambda} \lambda^k}{k!}, \quad k = 0, 1, 2, \dots$
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">$E(X) = \lambda, \quad \text{Var}(X) = \lambda$</p>
+          </div>
+        </div>
+
+        <!-- 4. Normal -->
+        <div class="note-card col-4">
+          <div class="card-title-bar">
+            <span class="card-num">4</span>
+            <span class="card-title">Distribusi Normal (Gauss)</span>
+          </div>
+          <div class="card-body">
+            <p>Distribusi kontinu berbentuk lonceng simetris sempurna berpusat di rata-rata $\mu$.</p>
+            <div class="formula-box formula-box-orange">
+              $f(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">Parameter: $\mu $ (lokasi), $\sigma$ (skala)</p>
+          </div>
+        </div>
+
+        <!-- 5. Uniform -->
+        <div class="note-card col-4">
+          <div class="card-title-bar">
+            <span class="card-num">5</span>
+            <span class="card-title">Distribusi Seragam (Uniform)</span>
+          </div>
+          <div class="card-body">
+            <p>Seluruh nilai dalam rentang interval $[a, b]$ memiliki kepekatan peluang yang sama rata.</p>
+            <div class="formula-box">
+              $f(x) = \frac{1}{b - a}, \quad a \le x \le b$
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">$E(X) = \frac{a+b}{2}, \quad \text{Var}(X) = \frac{(b-a)^2}{12}$</p>
+          </div>
+        </div>
+
+        <!-- 6. Exponential -->
+        <div class="note-card col-4">
+          <div class="card-title-bar">
+            <span class="card-num">6</span>
+            <span class="card-title">Distribusi Eksponensial</span>
+          </div>
+          <div class="card-body">
+            <p>Memodelkan durasi waktu tunggu antar-kejadian yang mengikuti proses Poisson dengan laju $\lambda$.</p>
+            <div class="formula-box formula-box-green">
+              $f(x) = \lambda e^{-\lambda x}, \quad x \ge 0$
+            </div>
+            <p style="font-size:12px;color:#94a3b8;">$E(X) = \frac{1}{\lambda}, \quad \text{Var}(X) = \frac{1}{\lambda^2}$</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Distribusi peluang adalah lensa matematika untuk memodelkan keteraturan di balik fenomena acak.&rdquo;
+      </div>
+    </div>
+  </section>
+  <!-- ==========================================
+       TOPIK 10: TEOREMA LIMIT PUSAT (CLT)
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-10">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 10: Teorema Limit Pusat (CLT)</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-10-central-limit-theorem.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 10
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. What is CLT -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Pernyataan Teorema Limit Pusat (CLT)</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Teorema Limit Pusat (Central Limit Theorem)</strong> menyatakan bahwa untuk sembarang populasi dengan rata-rata $\mu$ dan varians $\sigma^2$, distribusi sampling dari rata-rata sampel $\bar{X}$ akan <em>mendekati Distribusi Normal</em> seiring membesarnya ukuran sampel ($n \ge 30$), terlepas dari bentuk distribusi populasi aslinya.</p>
+            <div class="formula-box formula-box-cyan">
+              $$\bar{X} \sim N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$
+            </div>
+            <ul class="note-bullets">
+              <li>Rata-rata dari rata-rata sampel: $\mu_{\bar{X}} = \mu$</li>
+              <li>Standar deviasi sampling (Standard Error): $\text{SE} = \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Visual Transformation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Representasi Visual Konvergensi CLT</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 460 120" style="max-height:115px;">
+                <!-- Kiri: Distribusi Populasi (Asal/Miring) -->
+                <rect x="20" y="8" width="150" height="22" rx="4" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.3)" />
+                <text x="95" y="23" fill="#f59e0b" font-size="10.5" font-weight="700" text-anchor="middle">Distribusi Populasi (Miring)</text>
+                <path d="M 25 90 C 35 90, 50 35, 75 35 C 105 35, 125 78, 165 90 Z" fill="rgba(245,158,11,0.18)" />
+                <path d="M 25 90 C 35 90, 50 35, 75 35 C 105 35, 125 78, 165 90" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+                <line x1="18" y1="90" x2="172" y2="90" stroke="#9ca3af" stroke-width="1.2" />
+                <polygon points="175,90 168,87 168,93" fill="#9ca3af" />
+                <text x="95" y="106" fill="#9ca3af" font-size="10.5" text-anchor="middle">Populasi Bebas (Non-Normal)</text>
+
+                <!-- Tengah: Panah Sampling -->
+                <path d="M 185 55 L 245 55" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4,3" class="anim-dash-flow" />
+                <polygon points="248,55 240,51 240,59" fill="#38bdf8" />
+                <text x="216" y="44" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">Ambil Banyak</text>
+                <text x="216" y="70" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">Sampel (n &ge; 30)</text>
+
+                <!-- Kanan: Distribusi Sampling Rata-rata x_bar (Normal Simetris) -->
+                <rect x="260" y="8" width="180" height="22" rx="4" fill="rgba(0,210,255,0.12)" stroke="rgba(0,210,255,0.3)" />
+                <text x="350" y="23" fill="#00d2ff" font-size="10.5" font-weight="700" text-anchor="middle">Distribusi Rata-rata (Normal)</text>
+                <path d="M 265 90 C 295 90, 320 35, 350 35 C 380 35, 405 90, 435 90 Z" fill="rgba(0,210,255,0.18)" />
+                <path d="M 265 90 C 295 90, 320 35, 350 35 C 380 35, 405 90, 435 90" fill="none" stroke="#00d2ff" stroke-width="2.2" class="anim-draw-line" />
+                <line x1="258" y1="90" x2="442" y2="90" stroke="#9ca3af" stroke-width="1.2" />
+                <polygon points="445,90 438,87 438,93" fill="#9ca3af" />
+                <line x1="350" y1="35" x2="350" y2="90" stroke="#fff" stroke-width="1.5" stroke-dasharray="3,3" />
+                <text x="350" y="104" fill="#00d2ff" font-size="11" font-weight="700" text-anchor="middle">&mu;</text>
+                <text x="440" y="104" fill="#cbd5e1" font-size="10.5" font-weight="600">x&#772;</text>
+              </svg>
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:6px;">
+              Semakin besar ukuran sampel $n$, sebaran variabilitas $\bar{X}$ semakin menyempit mendekati rata-rata populasi $\mu$.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Effect of Sample Size -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Dampak Ukuran Sampel ($n$) terhadap Ketepatan Inferensi</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;">
+              <!-- n = 5 -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:#fcd34d;font-size:13px;">Sampel Kecil ($n = 5$)</strong>
+                <svg viewBox="0 0 120 48" style="max-height:42px;margin:8px auto;display:block;">
+                  <line x1="10" y1="40" x2="110" y2="40" stroke="#64748b" stroke-width="1" />
+                  <path d="M 15 40 C 35 40, 45 18, 60 18 C 75 18, 85 40, 105 40" fill="none" stroke="#fcd34d" stroke-width="1.8" />
+                  <line x1="60" y1="18" x2="60" y2="40" stroke="rgba(255,255,255,0.4)" stroke-dasharray="2,2" />
+                  <text x="60" y="47" fill="#9ca3af" font-size="8.5" text-anchor="middle">&mu;</text>
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:2px 0 0 0;">Kurva lebar dan landai, $\text{SE}$ masih besar, ketidakpastian tinggi.</p>
+              </div>
+
+              <!-- n = 30 -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:#38bdf8;font-size:13px;">Batas Minimal ($n = 30$)</strong>
+                <svg viewBox="0 0 120 48" style="max-height:42px;margin:8px auto;display:block;">
+                  <line x1="10" y1="40" x2="110" y2="40" stroke="#64748b" stroke-width="1" />
+                  <path d="M 22 40 C 40 40, 48 12, 60 12 C 72 12, 80 40, 98 40" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+                  <line x1="60" y1="12" x2="60" y2="40" stroke="rgba(255,255,255,0.4)" stroke-dasharray="2,2" />
+                  <text x="60" y="47" fill="#9ca3af" font-size="8.5" text-anchor="middle">&mu;</text>
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:2px 0 0 0;">Bentuk lonceng simetris mulai mapan secara andal (kaidah praktis CLT).</p>
+              </div>
+
+              <!-- n = 100 -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:#4ade80;font-size:13px;">Sampel Besar ($n = 100$)</strong>
+                <svg viewBox="0 0 120 48" style="max-height:42px;margin:8px auto;display:block;">
+                  <line x1="10" y1="40" x2="110" y2="40" stroke="#64748b" stroke-width="1" />
+                  <path d="M 32 40 C 46 40, 52 7, 60 7 C 68 7, 74 40, 88 40" fill="none" stroke="#4ade80" stroke-width="1.8" />
+                  <line x1="60" y1="7" x2="60" y2="40" stroke="rgba(255,255,255,0.4)" stroke-dasharray="2,2" />
+                  <text x="60" y="47" fill="#9ca3af" font-size="8.5" text-anchor="middle">&mu;</text>
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:2px 0 0 0;">Kurva sangat ramping, $\text{SE}$ menyusut drastis, estimasi presisi.</p>
+              </div>
+
+              <!-- n = 500 -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:var(--primary);font-size:13px;">Sangat Besar ($n = 500$)</strong>
+                <svg viewBox="0 0 120 48" style="max-height:42px;margin:8px auto;display:block;">
+                  <line x1="10" y1="40" x2="110" y2="40" stroke="#64748b" stroke-width="1" />
+                  <path d="M 42 40 C 51 40, 55 3, 60 3 C 65 3, 69 40, 78 40" fill="none" stroke="#ff5500" stroke-width="2" />
+                  <line x1="60" y1="3" x2="60" y2="40" stroke="rgba(255,255,255,0.4)" stroke-dasharray="2,2" />
+                  <text x="60" y="47" fill="#9ca3af" font-size="8.5" text-anchor="middle">&mu;</text>
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:2px 0 0 0;">Rata-rata sampel hampir persis berimpit dengan parameter populasi $\mu$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Apapun bentuk distribusi aslinya, rata-rata sampel akan berdistribusi normal untuk ukuran sampel besar.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 11: DISTRIBUSI NORMAL (GAUSS)
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-11">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 11: Distribusi Normal (Gauss)</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-11-normal-distribution.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 11
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. What is Normal Distribution -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Karakteristik Kurva Normal Gauss</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li>Berbentuk lonceng simetris sempurna di sekitar nilai rata-rata $\mu$.</li>
+              <li>Ketiga ukuran pemusatan berimpit tepat di titik tengah: $\text{Mean} = \text{Median} = \text{Modus} = \mu$.</li>
+              <li>Total seluruh luas area di bawah kurva probabilitas tepat sama dengan $1$ ($100\%$).</li>
+              <li>Ujung-ujung kurva (ekor) memanjang asimtotik mendekati sumbu horizontal tanpa pernah menyentuhnya.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Probability Density Function & Z-Score -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Fungsi PDF &amp; Standardisasi Skor-$Z$</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-box">
+              $$f(x) = \frac{1}{\sigma \sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+            </div>
+            <p><strong>Transformasi Skor-$Z $:</strong> Mengonversi distribusi $ X \sim N(\mu, \sigma^2)$ ke Normal Baku $ Z \sim N(0, 1)$:</p>
+            <div class="formula-box formula-box-cyan">
+              $$Z = \frac{X - \mu}{\sigma}$$
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Empirical Rule (68-95-99.7) -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Aturan Tiga Sigma (Empirical Rule: 68% - 95% - 99.7%)</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 680 180" style="max-height:175px;">
+                <!-- Zona Berwarna di Bawah Kurva -->
+                <!-- Zona 3: mu +- 3 sigma (Biru/Cyan) -->
+                <path d="M 70 150 C 110 150, 135 147, 160 140 L 160 150 Z" fill="rgba(6,182,212,0.18)" />
+                <path d="M 520 140 C 545 147, 570 150, 610 150 L 520 150 Z" fill="rgba(6,182,212,0.18)" />
+
+                <!-- Zona 2: mu +- 2 sigma (Kuning/Emas) -->
+                <path d="M 160 140 C 190 130, 220 115, 250 98 L 250 150 L 160 150 Z" fill="rgba(245,158,11,0.2)" />
+                <path d="M 430 98 C 460 115, 490 130, 520 140 L 520 150 L 430 150 Z" fill="rgba(245,158,11,0.2)" />
+
+                <!-- Zona 1: mu +- 1 sigma (Merah Muda/Rose) -->
+                <path d="M 250 98 C 280 82, 310 65, 340 65 C 370 65, 400 82, 430 98 L 430 150 L 250 150 Z" fill="rgba(244,63,94,0.24)" />
+
+                <!-- Garis Batas Vertikal Standar Deviasi (Dotted Lines ke Panah Atas) -->
+                <line x1="70" y1="14" x2="70" y2="150" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3,3" />
+                <line x1="610" y1="14" x2="610" y2="150" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3,3" />
+
+                <line x1="160" y1="36" x2="160" y2="150" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3" />
+                <line x1="520" y1="36" x2="520" y2="150" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3" />
+
+                <line x1="250" y1="58" x2="250" y2="150" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3,3" />
+                <line x1="430" y1="58" x2="430" y2="150" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3,3" />
+
+                <!-- Garis Tengah Rata-rata mu -->
+                <line x1="340" y1="65" x2="340" y2="150" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="4,3" />
+
+                <!-- Garis Kurva Normal Utama -->
+                <path d="M 30 150 C 90 150, 150 146, 210 120 C 265 95, 300 65, 340 65 C 380 65, 415 95, 470 120 C 530 146, 590 150, 650 150" fill="none" stroke="#00d2ff" stroke-width="2.5" class="anim-draw-line" />
+
+                <!-- Sumbu Horizontal X -->
+                <line x1="20" y1="150" x2="660" y2="150" stroke="#9ca3af" stroke-width="1.5" />
+                <polygon points="665,150 656,146 656,154" fill="#9ca3af" />
+
+                <!-- Label Ticks Standar Deviasi Bawah -->
+                <text x="70" y="166" fill="#ef4444" font-size="11" font-weight="700" text-anchor="middle">&mu; - 3&sigma;</text>
+                <text x="160" y="166" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">&mu; - 2&sigma;</text>
+                <text x="250" y="166" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">&mu; - 1&sigma;</text>
+                <text x="340" y="166" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">&mu;</text>
+                <text x="430" y="166" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">&mu; + 1&sigma;</text>
+                <text x="520" y="166" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">&mu; + 2&sigma;</text>
+                <text x="610" y="166" fill="#ef4444" font-size="11" font-weight="700" text-anchor="middle">&mu; + 3&sigma;</text>
+
+                <!-- TINGKAT 1: Panah 68.26% (Hijau di y=58) -->
+                <line x1="250" y1="58" x2="430" y2="58" stroke="#10b981" stroke-width="1.8" />
+                <polygon points="250,58 258,55 258,61" fill="#10b981" />
+                <polygon points="430,58 422,55 422,61" fill="#10b981" />
+                <rect x="305" y="47" width="70" height="18" rx="4" fill="#0f172a" />
+                <text x="340" y="60" fill="#34d399" font-size="11.5" font-weight="800" text-anchor="middle">68.26%</text>
+
+                <!-- TINGKAT 2: Panah 95.44% (Biru di y=36) -->
+                <line x1="160" y1="36" x2="520" y2="36" stroke="#38bdf8" stroke-width="1.8" />
+                <polygon points="160,36 168,33 168,39" fill="#38bdf8" />
+                <polygon points="520,36 512,33 512,39" fill="#38bdf8" />
+                <rect x="305" y="25" width="70" height="18" rx="4" fill="#0f172a" />
+                <text x="340" y="38" fill="#38bdf8" font-size="11.5" font-weight="800" text-anchor="middle">95.44%</text>
+
+                <!-- TINGKAT 3: Panah 99.73% (Merah di y=14) -->
+                <line x1="70" y1="14" x2="610" y2="14" stroke="#ef4444" stroke-width="1.8" />
+                <polygon points="70,14 78,11 78,17" fill="#ef4444" />
+                <polygon points="610,14 602,11 602,17" fill="#ef4444" />
+                <rect x="305" y="4" width="70" height="18" rx="4" fill="#0f172a" />
+                <text x="340" y="17" fill="#f87171" font-size="11.5" font-weight="800" text-anchor="middle">99.73%</text>
+              </svg>
+            </div>
+            <table class="mini-table" style="margin-top:10px;">
+              <thead>
+                <tr>
+                  <th>Rentang Interval</th>
+                  <th>Proporsi Cakupan Populasi</th>
+                  <th>Makna Praktis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$\mu \pm 1\sigma$</td>
+                  <td><strong>68.26%</strong> data berada di selang ini</td>
+                  <td>Mayoritas data terpusat di dekat rata-rata.</td>
+                </tr>
+                <tr>
+                  <td>$\mu \pm 2\sigma$</td>
+                  <td><strong>95.44%</strong> data berada di selang ini</td>
+                  <td>Rentang acuan batas normal umum (hanya $5\%$ di luar).</td>
+                </tr>
+                <tr>
+                  <td>$\mu \pm 3\sigma$</td>
+                  <td><strong>99.73%</strong> data berada di selang ini</td>
+                  <td>Hampir seluruh populasi tercakup (kendali mutu Six Sigma).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Distribusi normal adalah fondasi terpenting dari seluruh inferensi statistika modern.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 12: DISTRIBUSI-T (STUDENT'S T)
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-12">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 12: Distribusi-t (Student's t)</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-12-t-distribution.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 12
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. When to Use t -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Kapan Menggunakan Distribusi-t?</span>
+          </div>
+          <div class="card-body">
+            <ul class="note-bullets">
+              <li>Standar deviasi populasi $\sigma $ <strong>tidak diketahui</strong>, sehingga digantikan oleh standar deviasi sampel $ s$.</li>
+              <li>Ukuran sampel yang digunakan relatif kecil ($n < 30$).</li>
+              <li>Sangat penting dalam inferensi estimasi mean dan pengujian hipotesis (Uji-t Satu Sampel, Uji-t Dua Sampel Independen, Uji-t Berpasangan).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Degrees of Freedom & Shape -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Derajat Bebas ($df$) &amp; Ekor Tebal (Heavier Tails)</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-box">
+              $$df = n - 1 \quad \text{dan Statistik-t: } t = \frac{\bar{x} - \mu}{s / \sqrt{n}}$$
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:6px;">
+              Dibandingkan kurva normal standar, kurva-$t $ memiliki <em>ekor yang lebih tebal (heavier tails)</em>. Ini mencerminkan kehati-hatian ekstra akibat variasi acak saat menduga $\sigma$ dari sampel kecil.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Visual Comparison t vs Normal -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Perbandingan Kurva: Normal Baku vs Distribusi-t Berdasarkan $df$</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 540 110" style="max-height:105px;">
+                <!-- Normal Baku (Paling Tinggi) -->
+                <path d="M 40 85 C 150 85, 200 15, 270 15 C 340 15, 390 85, 500 85" fill="none" stroke="#ef4444" stroke-width="2.5" />
+                <!-- t (df=5) -->
+                <path d="M 40 85 C 130 85, 190 32, 270 32 C 350 32, 410 85, 500 85" fill="none" stroke="#00d2ff" stroke-width="2" />
+                <!-- t (df=1) Ekor Sangat Tebal -->
+                <path d="M 40 85 C 110 85, 180 50, 270 50 C 360 50, 430 85, 500 85" fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4,4" />
+                <line x1="30" y1="85" x2="510" y2="85" stroke="#9ca3af" stroke-width="1.2" />
+                <line x1="270" y1="10" x2="270" y2="85" stroke="rgba(255,255,255,0.3)" stroke-dasharray="2,2" />
+                <!-- Legend -->
+                <text x="420" y="24" fill="#ef4444" font-size="12" font-weight="700">&mdash; Normal Baku Z (&sigma; diketahui)</text>
+                <text x="420" y="42" fill="#00d2ff" font-size="12" font-weight="700">&mdash; Distribusi-t (df = 5)</text>
+                <text x="420" y="60" fill="#10b981" font-size="12" font-weight="700">--- Distribusi-t (df = 1)</text>
+              </svg>
+            </div>
+            <p style="font-size:12.5px;color:#cbd5e1;text-align:center;margin-top:6px;">
+              Saat ukuran sampel $n \to \infty $ ($ df \to \infty $), bentuk kurva distribusi-$ t$ akan konvergen tepat menyatu dengan kurva Normal baku.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Distribusi-t menjamin penarikan kesimpulan yang akurat ketika sampel terbatas dan varians populasi tersembunyi.&rdquo;
+      </div>
+    </div>
+  </section>
+  <!-- ==========================================
+       TOPIK 13: DISTRIBUSI CHI-SQUARE
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-13">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 13: Distribusi Chi-Square</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-13-chi-square-distribution.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 13
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Definition & Formula -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Definisi Matematis Distribusi Chi-Square</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Distribusi Chi-Square ($\chi^2$)</strong> adalah distribusi probabilitas kontinu dari jumlah kuadrat $ k$ buah peubah acak normal standar independen:</p>
+            <div class="formula-box">
+              $$\chi^2 = \sum_{i=1}^k Z_i^2, \quad \text{dengan } Z_i \sim N(0, 1)$$
+            </div>
+            <ul class="note-bullets">
+              <li>Nilai $\chi^2$ selalu non-negatif ($\chi^2 \ge 0$).</li>
+              <li>Parameter tunggal: Derajat Bebas ($df = k$).</li>
+              <li>Rata-rata: $E(\chi^2) = k \quad | \quad \text{Varians: } \text{Var}(\chi^2) = 2k$</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Shape by df -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Bentuk Kurva Asimetris Miring ke Kanan</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 420 110" style="max-height:105px;">
+                <!-- df = 1 (Asimtotik) -->
+                <path d="M 20 15 Q 30 80 120 85 L 390 85" fill="none" stroke="#ef4444" stroke-width="2" />
+                <!-- df = 5 (Puncak sedang) -->
+                <path d="M 20 85 C 40 85, 60 25, 100 25 C 160 25, 240 85, 390 85" fill="none" stroke="#00d2ff" stroke-width="2.2" />
+                <!-- df = 10 (Lebih simetris) -->
+                <path d="M 20 85 C 70 85, 120 45, 170 45 C 240 45, 320 85, 390 85" fill="none" stroke="#10b981" stroke-width="2" />
+                <line x1="15" y1="85" x2="400" y2="85" stroke="#9ca3af" stroke-width="1.2" />
+                <!-- Legend -->
+                <text x="280" y="24" fill="#ef4444" font-size="12" font-weight="700">&mdash; df = 1 (Paling Miring)</text>
+                <text x="280" y="42" fill="#00d2ff" font-size="12" font-weight="700">&mdash; df = 5 (Modus Nyata)</text>
+                <text x="280" y="60" fill="#10b981" font-size="12" font-weight="700">&mdash; df = 10 (Mendekati Simetris)</text>
+              </svg>
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:6px;">
+              Bentuk kurva selalu miring ke kanan (<em>right-skewed</em>), namun secara bertahap mendekati bentuk simetris normal seiring meningkatnya nilai $df$.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Real Applications -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Tiga Penerapan Utama Uji Chi-Square</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <strong style="color:var(--accent-cyan);font-size:13.5px;">1. Uji Keselarasan (Goodness of Fit)</strong>
+                <p style="font-size:12px;color:#94a3b8;margin:6px 0 0 0;line-height:1.6;">
+                  Menguji apakah frekuensi data sampel yang diamati ($O $) sesuai dengan frekuensi teoretis yang diharapkan ($ E$).
+                </p>
+              </div>
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <strong style="color:#fcd34d;font-size:13.5px;">2. Uji Independensi (Tabel Kontingensi)</strong>
+                <p style="font-size:12px;color:#94a3b8;margin:6px 0 0 0;line-height:1.6;">
+                  Menguji apakah dua variabel kategorik saling bebas atau memiliki hubungan asosiasi yang signifikan.
+                </p>
+              </div>
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
+                <strong style="color:#4ade80;font-size:13.5px;">3. Uji Varians Satu Populasi</strong>
+                <p style="font-size:12px;color:#94a3b8;margin:6px 0 0 0;line-height:1.6;">
+                  Menguji hipotesis klaim nilai varians populasi $\sigma^2$ menggunakan statistik uji $\frac{(n-1)s^2}{\sigma_0^2}$.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Distribusi Chi-Square memungkinkan pengujian keterkaitan dan independensi pada data kategorik.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 14: REGRESI LINIER SEDERHANA
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-14">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 14: Regresi Linier Sederhana</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-14-linear-regression.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 14
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Linear Model Equation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Persamaan Garis Regresi Populasi &amp; Sampel</span>
+          </div>
+          <div class="card-body">
+            <div class="formula-box formula-box-cyan">
+              $$Y = \beta_0 + \beta_1 X + \varepsilon$$
+            </div>
+            <ul class="note-bullets">
+              <li>$Y$: Variabel Dependen / Respon (Target kontinu)</li>
+              <li>$X$: Variabel Independen / Prediktor (Fitur)</li>
+              <li>$\beta_0$: Intercept (Titik potong sumbu-$Y$ saat $X=0$)</li>
+              <li>$\beta_1$: Slope / Kemiringan (Perubahan $Y$ untuk setiap kenaikan 1 unit $X$)</li>
+              <li>$\varepsilon$: Galat acak / Residual error ($Y - \hat{Y}$)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. OLS Scatter Plot Visual -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Visualisasi Garis Terbaik &amp; Residual Error</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 440 135" style="max-height:130px;">
+                <!-- Sumbu Koordinat dengan Panah -->
+                <line x1="40" y1="110" x2="415" y2="110" stroke="#9ca3af" stroke-width="1.5" />
+                <polygon points="420,110 412,106 412,114" fill="#9ca3af" />
+                <line x1="40" y1="110" x2="40" y2="15" stroke="#9ca3af" stroke-width="1.5" />
+                <polygon points="40,10 36,18 44,18" fill="#9ca3af" />
+                <text x="415" y="125" fill="#cbd5e1" font-size="11.5" font-weight="700">X (Fitur)</text>
+                <text x="22" y="18" fill="#cbd5e1" font-size="11.5" font-weight="700">Y</text>
+
+                <!-- Garis Regresi Terbaik (Best Fit Line) -->
+                <line x1="50" y1="96" x2="390" y2="28" stroke="#ef4444" stroke-width="2.5" class="anim-draw-line" />
+                <text x="280" y="22" fill="#f87171" font-size="11.5" font-weight="800">Garis Regresi Y&#770; (Best Fit Line)</text>
+
+                <!-- Titik Data Sampel (Scatter Points) -->
+                <circle cx="85" cy="94" r="4" fill="#00d2ff" />
+                <circle cx="125" cy="76" r="4" fill="#00d2ff" />
+                <circle cx="165" cy="80" r="4" fill="#00d2ff" />
+                <circle cx="210" cy="54" r="4" fill="#00d2ff" />
+                <circle cx="250" cy="62" r="4" fill="#00d2ff" />
+                <circle cx="295" cy="38" r="4" fill="#00d2ff" />
+                <circle cx="340" cy="22" r="4.5" fill="#38bdf8" />
+                <circle cx="375" cy="35" r="4" fill="#00d2ff" />
+
+                <!-- Panah Pointer Nilai Aktual pada Titik (340, 22) -->
+                <path d="M 315 12 Q 330 10 336 18" fill="none" stroke="#fcd34d" stroke-width="1.5" />
+                <polygon points="338,20 330,17 334,12" fill="#fcd34d" />
+                <text x="260" y="12" fill="#fcd34d" font-size="11" font-weight="700">Nilai Aktual (Y)</text>
+
+                <!-- Garis Residual Error Vertikal ke Garis Regresi -->
+                <line x1="340" y1="22" x2="340" y2="38" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,2" />
+                <circle cx="340" cy="38" r="2.5" fill="#ef4444" />
+                <!-- Bracket & Teks Error -->
+                <path d="M 346 22 L 350 22 L 350 38 L 346 38" fill="none" stroke="#f59e0b" stroke-width="1.2" />
+                <text x="356" y="33" fill="#fcd34d" font-size="11" font-weight="700">Error (&epsilon;)</text>
+              </svg>
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:4px;">
+              Metode Kuadrat Terkecil (OLS) meminimumkan jumlah kuadrat sisaan (<em>Sum of Squared Errors</em>): $\min \sum (Y_i - \hat{Y}_i)^2$.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Four Classical Assumptions -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Empat Asumsi Klasik Model Regresi Linier (Gauss-Markov)</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
+              <!-- 1. Linearitas -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:#38bdf8;font-size:13px;">1. Linearitas Hubungan</strong>
+                <svg viewBox="0 0 140 65" style="max-height:60px;margin:8px auto;display:block;">
+                  <line x1="15" y1="55" x2="130" y2="55" stroke="#64748b" stroke-width="1.2" />
+                  <line x1="15" y1="55" x2="15" y2="10" stroke="#64748b" stroke-width="1.2" />
+                  <line x1="22" y1="48" x2="122" y2="15" stroke="#ef4444" stroke-width="1.8" />
+                  <circle cx="35" cy="46" r="2.5" fill="#38bdf8" />
+                  <circle cx="50" cy="38" r="2.5" fill="#38bdf8" />
+                  <circle cx="65" cy="40" r="2.5" fill="#38bdf8" />
+                  <circle cx="80" cy="27" r="2.5" fill="#38bdf8" />
+                  <circle cx="95" cy="28" r="2.5" fill="#38bdf8" />
+                  <circle cx="110" cy="17" r="2.5" fill="#38bdf8" />
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:4px 0 0 0;">Hubungan antara prediktor $X$ dan target $Y$ bersifat linier dalam parameter.</p>
+              </div>
+
+              <!-- 2. Independensi -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:#4ade80;font-size:13px;">2. Independensi Residual</strong>
+                <svg viewBox="0 0 140 65" style="max-height:60px;margin:8px auto;display:block;">
+                  <line x1="15" y1="55" x2="130" y2="55" stroke="#64748b" stroke-width="1.2" />
+                  <line x1="15" y1="55" x2="15" y2="10" stroke="#64748b" stroke-width="1.2" />
+                  <line x1="15" y1="32" x2="128" y2="32" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3,2" />
+                  <circle cx="28" cy="22" r="2.5" fill="#cbd5e1" />
+                  <circle cx="44" cy="40" r="2.5" fill="#cbd5e1" />
+                  <circle cx="60" cy="26" r="2.5" fill="#cbd5e1" />
+                  <circle cx="76" cy="42" r="2.5" fill="#cbd5e1" />
+                  <circle cx="92" cy="20" r="2.5" fill="#cbd5e1" />
+                  <circle cx="108" cy="36" r="2.5" fill="#cbd5e1" />
+                  <circle cx="120" cy="28" r="2.5" fill="#cbd5e1" />
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:4px 0 0 0;">Tidak ada korelasi antar-galat residual (bebas dari autokorelasi).</p>
+              </div>
+
+              <!-- 3. Homoskedastisitas -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:#fbbf24;font-size:13px;">3. Homoskedastisitas</strong>
+                <svg viewBox="0 0 140 65" style="max-height:60px;margin:8px auto;display:block;">
+                  <line x1="15" y1="55" x2="130" y2="55" stroke="#64748b" stroke-width="1.2" />
+                  <line x1="15" y1="55" x2="15" y2="10" stroke="#64748b" stroke-width="1.2" />
+                  <line x1="15" y1="32" x2="128" y2="32" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2" />
+                  <line x1="15" y1="18" x2="128" y2="18" stroke="rgba(251,191,36,0.3)" stroke-width="1" stroke-dasharray="2,2" />
+                  <line x1="15" y1="46" x2="128" y2="46" stroke="rgba(251,191,36,0.3)" stroke-width="1" stroke-dasharray="2,2" />
+                  <circle cx="30" cy="24" r="2" fill="#fbbf24" />
+                  <circle cx="45" cy="40" r="2" fill="#fbbf24" />
+                  <circle cx="60" cy="20" r="2" fill="#fbbf24" />
+                  <circle cx="75" cy="44" r="2" fill="#fbbf24" />
+                  <circle cx="90" cy="22" r="2" fill="#fbbf24" />
+                  <circle cx="105" cy="42" r="2" fill="#fbbf24" />
+                  <circle cx="120" cy="28" r="2" fill="#fbbf24" />
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:4px 0 0 0;">Varians galat konstan di seluruh rentang nilai $X$: $\text{Var}(\varepsilon_i) = \sigma^2$.</p>
+              </div>
+
+              <!-- 4. Normalitas Galat -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px;text-align:center;">
+                <strong style="color:var(--primary);font-size:13px;">4. Normalitas Galat</strong>
+                <svg viewBox="0 0 140 65" style="max-height:60px;margin:8px auto;display:block;">
+                  <line x1="10" y1="55" x2="130" y2="55" stroke="#64748b" stroke-width="1.2" />
+                  <path d="M 20 55 C 45 55, 55 16, 70 16 C 85 16, 95 55, 120 55 Z" fill="rgba(255,85,0,0.18)" />
+                  <path d="M 20 55 C 45 55, 55 16, 70 16 C 85 16, 95 55, 120 55" fill="none" stroke="#ff5500" stroke-width="1.8" />
+                  <line x1="70" y1="16" x2="70" y2="55" stroke="#fff" stroke-width="1.2" stroke-dasharray="2,2" />
+                  <text x="70" y="63" fill="#cbd5e1" font-size="9" text-anchor="middle">0</text>
+                </svg>
+                <p style="font-size:12px;color:#94a3b8;margin:4px 0 0 0;">Residual berdistribusi normal: $\varepsilon \sim N(0, \sigma^2)$ untuk uji signifikansi $t$ dan $F$.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Regresi linier menemukan garis sederhana terbaik untuk menjelaskan keterhubungan antar-variabel.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOPIK 15: REGRESI LOGISTIK
+       ========================================== -->
+  <section class="slide-section reveal" id="slide-15">
+    <div class="slide-header">
+      <div>
+        <h2 class="slide-heading">Topik 15: Regresi Logistik</h2>
+      </div>
+      <div class="slide-action-btns">
+        <button class="btn-view-orig" onclick="openModal('slide-15-logistic-regression.jpg')">
+          <i class="fa-regular fa-image"></i> Catatan Asli Topik 15
+        </button>
+      </div>
+    </div>
+
+    <div class="note-sheet">
+      <div class="note-grid">
+        <!-- 1. Concept & Sigmoid Equation -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">1</span>
+            <span class="card-title">Klasifikasi Biner &amp; Fungsi Sigmoid</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Regresi Logistik</strong> digunakan saat variabel target $Y $ bertipe biner/kategorik ($0$ atau $1$, Ya atau Tidak, Sukses atau Gagal).</p>
+            <div class="formula-box formula-box-cyan">
+              $$P(Y=1 \mid X) = \sigma(z) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X)}}$$
+            </div>
+            <ul class="note-bullets">
+              <li>Fungsi aktivasi <strong>Sigmoid $\sigma(z)$</strong> memetakan sembarang nilai real $ z \in (-\infty, \infty)$ secara mulus ke rentang probabilitas tertutup $[0, 1]$.</li>
+              <li>Ambang batas keputusan standar: Jika $P(Y=1) \ge 0.5 \Rightarrow \text{Kelas 1}$, jika $< 0.5 \Rightarrow \text{Kelas 0}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Sigmoid Curve Visual -->
+        <div class="note-card col-6">
+          <div class="card-title-bar">
+            <span class="card-num">2</span>
+            <span class="card-title">Bentuk Kurva Sigmoid S-Curve</span>
+          </div>
+          <div class="card-body">
+            <div class="card-svg">
+              <svg viewBox="0 0 380 115" style="max-height:110px;">
+                <!-- Axis -->
+                <line x1="40" y1="95" x2="350" y2="95" stroke="#9ca3af" stroke-width="1.5" />
+                <line x1="190" y1="95" x2="190" y2="15" stroke="#9ca3af" stroke-width="1.5" />
+                <text x="350" y="108" fill="#cbd5e1" font-size="12" font-weight="700">z</text>
+                <text x="175" y="22" fill="#cbd5e1" font-size="12" font-weight="700">P(Y=1)</text>
+
+                <!-- Batas 1 & 0 -->
+                <line x1="40" y1="28" x2="350" y2="28" stroke="rgba(255,255,255,0.2)" stroke-dasharray="3,3" />
+                <text x="25" y="32" fill="#9ca3af" font-size="12">1.0</text>
+                <line x1="40" y1="62" x2="350" y2="62" stroke="rgba(255,85,0,0.4)" stroke-dasharray="2,2" />
+                <text x="25" y="65" fill="#ff8800" font-size="12">0.5</text>
+
+                <!-- Kurva S Sigmoid -->
+                <path d="M 40 93 C 120 93, 160 85, 190 62 C 220 39, 260 30, 350 30" fill="none" stroke="#ef4444" stroke-width="2.5" class="anim-draw-line" />
+                <circle cx="190" cy="62" r="4.5" fill="#f59e0b" class="anim-pulse-point" />
+                <text x="205" y="66" fill="#fcd34d" font-size="12" font-weight="700">Threshold 0.5</text>
+              </svg>
+            </div>
+            <p style="font-size:12.5px;color:#94a3b8;margin-top:4px;">
+              Kurva memastikan luaran prediksi tidak akan pernah melebihi $1$ atau bernilai negatif di bawah $0$.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Confusion Matrix -->
+        <div class="note-card col-12">
+          <div class="card-title-bar">
+            <span class="card-num">3</span>
+            <span class="card-title">Matriks Konfusi (Confusion Matrix) &amp; Metrik Evaluasi Klasifikasi</span>
+          </div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px;">
+              <!-- Matrix Box -->
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Kondisi Aktual \ Prediksi</th>
+                    <th>Prediksi Positif (1)</th>
+                    <th>Prediksi Negatif (0)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Aktual Positif (1)</strong></td>
+                    <td style="color:#4ade80;background:rgba(34,197,94,0.08);"><strong>True Positive (TP)</strong><br><span style="font-size:12px;">Benar Terdeteksi Sakit</span></td>
+                    <td style="color:#f87171;background:rgba(239,68,68,0.08);"><strong>False Negative (FN)</strong><br><span style="font-size:12px;">Sakit Namun Lolos</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Aktual Negatif (0)</strong></td>
+                    <td style="color:#f87171;background:rgba(239,68,68,0.08);"><strong>False Positive (FP)</strong><br><span style="font-size:12px;">Sehat Dituduh Sakit</span></td>
+                    <td style="color:#4ade80;background:rgba(34,197,94,0.08);"><strong>True Negative (TN)</strong><br><span style="font-size:12px;">Benar Dinyatakan Sehat</span></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Metrics -->
+              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;">
+                <strong>Metrik Performa Kunci:</strong><br>
+                - <strong>Akurasi:</strong> $\frac{\text{TP} + \text{TN}}{\text{Total Sampel}}$<br>
+                - <strong>Presisi:</strong> $\frac{\text{TP}}{\text{TP} + \text{FP}}$ (Ketepatan saat memprediksi positif)<br>
+                - <strong>Recall (Sensitivitas):</strong> $\frac{\text{TP}}{\text{TP} + \text{FN}}$ (Daya tangkap kasus aktual)<br>
+                - <strong>F1-Score:</strong> Rata-rata harmonik antara Presisi dan Recall.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-quote">
+        &ldquo;Regresi logistik memprediksi peluang terjadinya suatu peristiwa, bukan sekadar melabeli kategori.&rdquo;
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CHECKPOINT: EVALUASI AKHIR SEMESTER
+       ========================================== -->
+  <section class="checkpoint-card reveal" id="checkpoint-uas">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+      <div style="width:48px;height:48px;border-radius:14px;background:rgba(16,185,129,0.2);color:#34d399;display:inline-flex;align-items:center;justify-content:center;font-size:24px;">
+        <i class="fa-solid fa-pencil"></i>
+      </div>
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#34d399;">Evaluasi Akhir Semester</span>
+        <h2 style="font-size:22px;font-weight:800;color:#fff;margin:0;">Minggu 15 (W15: Kuis II) &amp; Minggu 16 (W16: Ujian Akhir Semester)</h2>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--text-sub);line-height:1.7;margin-bottom:20px;">
+      Puncak capaian pembelajaran probabilitas dan statistika komputasional. Menguji integrasi pengetahuan inferensial pasca-UTS (Topik 8 hingga Topik 15) untuk memodelkan fenomena acak dunia nyata:
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px;">
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(168,85,247,0.25);border-radius:16px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#c084fc;font-size:14px;">W15: Kuis II (Bobot 10%)</strong>
+          <span style="padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(168,85,247,0.15);color:#c084fc">Formatif Pasca-UTS</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0;line-height:1.6">
+          Evaluasi formatif kedua menguji penguasaan Teorema Limit Pusat, transformasi skor-Z normal, uji-t sampel kecil, uji Chi-Square, dan interpretasi koefisien regresi.
+        </p>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#34d399;font-size:14px;">W16: UAS (Bobot 30%)</strong>
+          <span style="padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700;background:rgba(16,185,129,0.15);color:#34d399">Evaluasi Sumatif Akhir</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0;line-height:1.6">
+          Ujian Akhir Semester komprehensif menguji seluruh kompetensi 16 minggu. Mahasiswa menunjukkan penguasaan teori peluang, penalaran inferensial, pemodelan regresi, dan metrik klasifikasi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  
+</div><!-- /.container -->
+
+<!-- MODAL POPUP UNTUK MELIHAT GAMBAR ASLI -->
+<div class="modal-overlay" id="imageModal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <img id="modalImg" src="" alt="Catatan Topik Asli">
+  </div>
+</div>
+
+<script>
+
+
+// FUNGSI MODAL PRATINJAU GAMBAR
+function openModal(imgSrc){
+  var m = document.getElementById('imageModal');
+  var mi = document.getElementById('modalImg');
+  if(m && mi){
+    mi.src = imgSrc;
+    m.classList.add('active');
+  }
+}
+
+function closeModal(){
+  var m = document.getElementById('imageModal');
+  if(m) m.classList.remove('active');
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeModal();
+});
+
+// OBSERVER ANIMASI SAAT MENGGULIR (SCROLL REVEAL)
+document.addEventListener('DOMContentLoaded', function(){
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(function(el){ observer.observe(el); });
+
+  // Perenderan Rumus LaTeX dengan KaTeX
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
