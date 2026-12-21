@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setyo Luthfi Okta Yohandoko, M.Mat. - Portfolio</title>
+<meta name="description" content="Portfolio resmi Setyo Luthfi Okta Yohandoko, M.Mat. - Lecturer, Researcher, Actuarial Scientist, Data Scientist, Mathematical Modeler, Peer Reviewer, dan Akademisi Matematika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#0b0b0b;
+  --bg-card:#141414;
+  --bg-card-hover:#1c1c1c;
+  --primary:#ff5500;
+  --primary-glow:rgba(255,85,0,0.22);
+  --text-main:#ffffff;
+  --text-muted:#a0a0a0;
+  --border-subtle:rgba(255,255,255,0.08);
+  --border-focus:rgba(255,85,0,0.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg-dark);color:var(--text-main);overflow-x:hidden;position:relative;line-height:1.6}
+
+body::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100vw;
+  height:1400px;
+  background:radial-gradient(circle at 50% 30%,rgba(245,85,0,0.18) 0%,rgba(11,11,11,0) 70%);
+  z-index:-1;
+  pointer-events:none
+}
+
+.container{max-width:1200px;margin:0 auto;padding:0 36px;position:relative}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;padding:14px 0;transition:transform .25s,opacity .25s}
+header.hidden{transform:translateY(-110%);opacity:0}
+.header-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-radius:60px;
+  padding:12px 28px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.09);
+}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.5px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.logo span{color:var(--primary)}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:600;padding:8px 4px;transition:color .2s;position:relative}
+nav a:hover, nav a.active{color:#fff}
+nav a.active::after{
+  content:'';position:absolute;bottom:0;left:4px;right:4px;height:2px;background:var(--primary);border-radius:2px;
+}
+.header-actions{display:flex;align-items:center;gap:12px}
+.btn-touch{
+  background:#fff;
+  color:#000;
+  padding:10px 22px;
+  border-radius:28px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:all .25s;
+}
+.btn-touch:hover{transform:translateY(-2px);background:#f2f2f2;box-shadow:0 8px 24px rgba(255,255,255,0.15)}
+.btn-touch .arrow{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--primary);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:12px;
+}
+.nav-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(255,255,255,0.06);
+  cursor:pointer;
+  position:relative;
+}
+.nav-toggle span{
+  position:absolute;
+  left:10px;
+  right:10px;
+  height:2px;
+  background:#fff;
+  border-radius:2px;
+  transition:all .2s;
+}
+.nav-toggle span:nth-child(1){top:14px}
+.nav-toggle span:nth-child(2){top:20px}
+.nav-toggle span:nth-child(3){top:26px}
+
+/* HERO SECTION */
+.hero{
+  position:relative;
+  padding-top:20px;
+  display:grid;
+  grid-template-columns:1.25fr 0.75fr;
+  align-items:flex-end;
+  min-height:780px;
+  isolation:isolate;
+}
+.hero-left{padding-bottom:70px;z-index:5;position:relative}
+.hero-greeting{
+  color:#ff884d;
+  font-size:21px;
+  margin-bottom:12px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  text-transform:none;
+  display:inline-flex;
+  align-items:center;
+}
+.hero-title{
+  font-size:82px;
+  font-weight:800;
+  line-height:.96;
+  letter-spacing:-3px;
+  margin-bottom:24px;
+}
+.hero-subtitle{
+  font-size:20px;
+  font-weight:600;
+  color:#e0e0e0;
+  margin-bottom:44px;
+  max-width:520px;
+  text-align:justify;
+  text-justify:inter-word;
+}
+.hero-subtitle span{color:var(--primary);font-weight:700}
+.hero-tags{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px 36px;
+  max-width:500px;
+  position:relative;
+  z-index:8;
+}
+.tag-item{border-top:1px solid rgba(255,255,255,0.12);padding-top:14px}
+.tag-number{color:var(--primary);font-size:12px;font-weight:800;display:block;margin-bottom:4px;letter-spacing:0.5px}
+.tag-label{color:#ddd;font-size:14px;font-weight:600}
+
+.hero-right{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-end;
+  z-index:7;
+  padding-bottom:70px;
+}
+.hero-right-card{
+  max-width:320px;
+  background:rgba(20,20,20,0.7);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.5);
+  margin-top:20px;
+}
+.hero-right-card h3{font-size:17px;font-weight:700;margin-bottom:10px;color:#fff;line-height:1.3}
+.hero-right-card p{color:var(--text-muted);font-size:13px;line-height:1.6;margin-bottom:18px;text-align:justify;text-justify:inter-word}
+.hero-social-links{display:flex;gap:12px;align-items:center}
+.social-icon-btn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  transition:all .25s;
+}
+.social-icon-btn:hover{background:var(--primary);border-color:var(--primary);transform:translateY(-2px)}
+
+.hero-image-container{
+  position:absolute;
+  bottom:-40px;
+  left:56%;
+  transform:translateX(-50%);
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-image{
+  height:118%;
+  width:auto;
+  max-width:none;
+  object-fit:contain;
+  object-position:bottom;
+  -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);
+  transform:scale(0.98);
+  opacity:0;
+  transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity 1.2s;
+}
+.hero-image.loaded{transform:scale(1);opacity:1}
+
+/* TRUSTED EXPERIENCE MARQUEE - NO BORDER, CLICKABLE */
+.trusted-bar{
+  border:none;
+  padding:24px 0 32px 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  position:relative;
+  background:transparent;
+  margin-top:0;
+}
+.section-tag{
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--primary);
+  font-weight:800;
+  margin-bottom:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.section-title{
+  font-size:36px;
+  font-weight:800;
+  letter-spacing:-1px;
+  line-height:1.2;
+  margin-bottom:14px;
+}
+.accent-line{display:none}
+
+.logo-marquee{width:100%;overflow:hidden;position:relative}
+.logo-marquee-track{display:flex;width:max-content;align-items:center;animation:marquee-left 28s linear infinite;will-change:transform}
+.logo-marquee:hover .logo-marquee-track{animation-play-state:paused}
+.logo-group{display:flex;flex-wrap:nowrap;align-items:center;flex-shrink:0}
+.logo-group .logo-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin-right:52px;
+  background:transparent;
+  border:none;
+  padding:10px 14px;
+  cursor:pointer;
+  transition:all .3s ease;
+  user-select:none;
+}
+.logo-group .logo-item:hover{
+  background:transparent;
+  border:none;
+  transform:translateY(-3px);
+}
+.logo-group .logo-item img{
+  height:50px;
+  width:auto;
+  max-width:140px;
+  object-fit:contain;
+  opacity:.85;
+  transition:all .3s ease;
+}
+.img-mnc{
+  background:transparent;
+  border:none;
+  padding:0;
+}
+.img-routledge{
+  filter:brightness(0) invert(1);
+}
+.logo-group .logo-item:hover img{opacity:1;transform:scale(1.06)}
+.logo-group .logo-item span{
+  margin-top:8px;
+  font-size:12px;
+  color:#999;
+  font-weight:600;
+  letter-spacing:0.3px;
+}
+
+@keyframes marquee-left{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ABOUT SECTION */
+.about-section{padding:100px 0 60px;position:relative;z-index:10}
+.about-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:44px;
+  align-items:flex-start;
+}
+.about-left h2{font-size:34px;font-weight:800;letter-spacing:-0.5px;line-height:1.25;margin:12px 0 20px}
+.about-lead{font-size:18px;color:#d5d5d5;line-height:1.7;margin-bottom:18px;font-weight:500;text-align:justify;text-justify:inter-word}
+.about-body{color:var(--text-muted);font-size:15px;line-height:1.75;margin-bottom:30px;text-align:justify;text-justify:inter-word}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.stat-box{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border-subtle);
+  border-radius:18px;
+  padding:20px;
+  transition:all .3s;
+}
+.stat-box:hover{border-color:var(--primary);transform:translateY(-4px);background:rgba(255,85,0,0.05)}
+.stat-num{font-size:32px;font-weight:800;color:var(--primary);display:block;line-height:1}
+.stat-label{font-size:13px;color:#a0a0a0;margin-top:8px;font-weight:600}
+
+.about-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:24px;
+  padding:32px 30px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+.edu-timeline-item{
+  position:relative;
+  padding-left:26px;
+  padding-bottom:26px;
+  border-left:2px solid rgba(255,85,0,0.3);
+}
+.edu-timeline-item:last-child{border-left-color:transparent;padding-bottom:0}
+.edu-timeline-item::before{
+  content:'';
+  position:absolute;
+  left:-7px;
+  top:6px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--primary);
+  box-shadow:0 0 10px var(--primary);
+}
+.edu-item-body{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+.edu-logo-box{
+  width:50px;
+  height:50px;
+  background:transparent;
+  border:none;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.edu-logo-box img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.edu-details{flex:1}
+.edu-degree{font-size:16px;font-weight:700;color:#fff}
+.edu-inst{font-size:14px;color:var(--primary);font-weight:600;margin:2px 0}
+.edu-meta{font-size:12px;color:#888;margin-bottom:4px}
+.edu-desc{font-size:13px;color:#b0b0b0;line-height:1.55;text-align:justify;text-justify:inter-word}
+
+/* EXPERIENCE SECTION */
+.exp-section{padding:60px 0 80px;position:relative;z-index:10}
+.exp-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:36px}
+.exp-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:20px;
+  padding:28px 32px;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:32px;
+  transition:all .35s;
+}
+.exp-card:hover{border-color:rgba(255,85,0,0.4);background:var(--bg-card-hover);transform:translateY(-3px)}
+
+@keyframes highlightGlow {
+  0% { box-shadow: 0 0 0 rgba(255,85,0,0); border-color: rgba(255,85,0,0.2); }
+  50% { box-shadow: 0 0 28px rgba(255,85,0,0.65); border-color: var(--primary); }
+  100% { box-shadow: 0 0 0 rgba(255,85,0,0); border-color: rgba(255,85,0,0.2); }
+}
+.exp-card.highlight-pulse {
+  animation: highlightGlow 2.2s ease;
+  border-color: var(--primary) !important;
+}
+
+.exp-left-col{display:flex;flex-direction:column;gap:6px}
+.exp-logo-wrap{
+  width:auto;
+  max-width:140px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  margin-bottom:6px;
+}
+.exp-logo-img{max-width:100%;max-height:100%;object-fit:contain}
+.exp-period{font-size:13px;color:var(--primary);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.exp-org{font-size:17px;font-weight:700;color:#fff}
+.exp-type{font-size:12px;color:#888;margin-top:4px;display:inline-block;padding:2px 10px;border-radius:20px;background:rgba(255,255,255,0.06);align-self:flex-start}
+.exp-role{font-size:19px;font-weight:700;color:#fff;margin-bottom:10px}
+.exp-points{list-style:none;padding:0;margin:0}
+.exp-points li{
+  position:relative;
+  padding-left:20px;
+  font-size:14px;
+  color:#bbb;
+  line-height:1.65;
+  margin-bottom:8px;
+  text-align:justify;
+  text-justify:inter-word;
+}
+.exp-points li::before{
+  content:'\2022';
+  position:absolute;
+  left:2px;
+  color:var(--primary);
+  font-size:18px;
+  line-height:1;
+}
+
+/* MICROTEACHING SECTION */
+.teaching-section{padding:70px 0 90px;position:relative;z-index:10}
+.teaching-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:36px}
+.teaching-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:22px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:all .35s;
+}
+.teaching-card:hover{border-color:rgba(255,85,0,0.4);transform:translateY(-5px);background:var(--bg-card-hover)}
+.teaching-header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.teaching-icon{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  background:rgba(255,85,0,0.12);
+  color:var(--primary);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+}
+.teaching-title{font-size:18px;font-weight:700;color:#fff;line-height:1.3}
+.teaching-org{font-size:13px;color:var(--primary);font-weight:600;margin-top:3px}
+.teaching-desc{
+  font-size:14px;
+  color:#bbb;
+  line-height:1.65;
+  margin-bottom:18px;
+  text-align:justify;
+  text-justify:inter-word;
+}
+.teaching-badges{display:flex;flex-wrap:wrap;gap:8px}
+.teaching-badge{font-size:11px;font-weight:600;color:#aaa;background:rgba(255,255,255,0.06);padding:3px 10px;border-radius:12px}
+
+/* PUBLICATIONS SECTION */
+.pub-section{padding:60px 0 90px;position:relative;z-index:10}
+.pub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:36px}
+.pub-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:22px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:all .35s;
+  position:relative;
+  overflow:hidden;
+}
+.pub-card::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--primary),transparent);
+  opacity:0;
+  transition:opacity .3s;
+}
+.pub-card:hover{transform:translateY(-6px);border-color:rgba(255,85,0,0.4);background:var(--bg-card-hover)}
+.pub-card:hover::after{opacity:1}
+.pub-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--primary);
+  background:rgba(255,85,0,0.12);
+  padding:4px 12px;
+  border-radius:30px;
+  margin-bottom:14px;
+}
+.pub-title{font-size:18px;font-weight:700;color:#fff;line-height:1.4;margin-bottom:12px}
+.pub-authors{font-size:13px;color:#c0c0c0;margin-bottom:8px;line-height:1.6;text-align:justify;text-justify:inter-word}
+.pub-authors strong{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--primary)}
+.pub-journal{font-size:13px;color:#ddd;font-weight:600;margin-bottom:16px}
+.pub-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pub-tag{font-size:11px;font-weight:600;color:#aaa;background:rgba(255,255,255,0.06);padding:3px 10px;border-radius:12px}
+.pub-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none;
+  padding:8px 18px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  transition:all .25s;
+  align-self:flex-start;
+}
+.pub-link:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* SKILLS & TECH STACK */
+.skills-section{padding:60px 0 90px;position:relative;z-index:10}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.skill-box{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:20px;
+  padding:28px;
+  transition:all .3s;
+}
+.skill-box:hover{border-color:rgba(255,85,0,0.4);transform:translateY(-4px)}
+.skill-icon-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.skill-icon{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:rgba(255,85,0,0.12);
+  color:var(--primary);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+.skill-box h3{font-size:18px;font-weight:700;color:#fff}
+.skill-box p{font-size:13px;color:#aaa;margin-bottom:14px;line-height:1.55;text-align:justify;text-justify:inter-word}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-chip{
+  font-size:13px;
+  font-weight:600;
+  color:#e0e0e0;
+  background:rgba(255,255,255,0.06);
+  padding:6px 14px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+/* ACHIEVEMENTS & CERTIFICATES */
+.achieve-section{padding:60px 0 90px;position:relative;z-index:10}
+.achieve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.achieve-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:22px;
+  padding:28px;
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  transition:all .3s;
+}
+.achieve-card:hover{border-color:rgba(255,85,0,0.4);transform:translateY(-4px);background:var(--bg-card-hover)}
+.achieve-icon-wrap{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:rgba(255,85,0,0.14);
+  color:var(--primary);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  flex-shrink:0;
+}
+.achieve-content h4{font-size:17px;font-weight:700;color:#fff;margin-bottom:4px}
+.achieve-org{font-size:13px;color:var(--primary);font-weight:600;margin-bottom:8px}
+.achieve-desc{font-size:13px;color:var(--text-muted);line-height:1.6;text-align:justify;text-justify:inter-word}
+
+/* CERTIFICATES LIST */
+.certs-container{
+  margin-top:32px;
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:22px;
+  padding:32px;
+}
+.certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:20px}
+.cert-pill{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;
+  padding:14px 18px;
+  transition:all .25s;
+}
+.cert-pill:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,85,0,0.3);transform:translateX(4px)}
+.cert-pill i{color:var(--primary);font-size:18px}
+.cert-name{font-size:14px;font-weight:600;color:#fff}
+.cert-issuer{font-size:12px;color:#888}
+
+/* CALL TO ACTION / FOOTER */
+.cta-section{
+  padding:90px 0;
+  text-align:center;
+  position:relative;
+  z-index:10;
+  border-top:1px solid rgba(255,255,255,0.08);
+  background:radial-gradient(circle at 50% 50%,rgba(255,85,0,0.1) 0%,rgba(11,11,11,0) 70%);
+}
+.cta-box{max-width:700px;margin:0 auto}
+.cta-box h2{font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1.15;margin-bottom:16px}
+.cta-box p{color:var(--text-muted);font-size:17px;line-height:1.6;margin-bottom:34px;text-align:justify;text-justify:inter-word}
+.cta-buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-orange{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 32px;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:all .25s;
+  box-shadow:0 10px 30px rgba(255,85,0,0.3);
+}
+.btn-orange:hover{background:#e04b00;transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,85,0,0.45)}
+.btn-secondary{
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.15);
+  padding:14px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:15px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:all .25s;
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.15);transform:translateY(-2px)}
+
+footer{
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:30px 0;
+  text-align:center;
+  color:#666;
+  font-size:13px;
+}
+footer a{color:#888;text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--primary)}
+
+/* ANIMATION UTILS */
+.reveal{opacity:0;transform:translateY(36px);filter:blur(4px);transition:all 1s cubic-bezier(.16,1,.3,1)}
+.reveal.active{opacity:1;transform:translateY(0);filter:blur(0)}
+
+/* TOAST COPY NOTIFICATION */
+#copy-toast{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  background:#1a1a1a;
+  color:#fff;
+  padding:12px 22px;
+  border-radius:12px;
+  border:1px solid var(--primary);
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:600;
+  opacity:0;
+  transform:translateY(20px);
+  pointer-events:none;
+  transition:all .3s ease;
+  z-index:999;
+}
+#copy-toast.show{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding-bottom:20px}
+  .hero-right{align-items:flex-start;padding-bottom:40px}
+  .hero-right-card{max-width:100%}
+  .hero-image-container{
+    position:relative;
+    left:auto;
+    right:auto;
+    transform:none;
+    width:100%;
+    height:460px;
+    margin:10px 0 20px 0;
+  }
+  .hero-title{font-size:68px}
+  .about-grid{grid-template-columns:1fr}
+  .exp-card{grid-template-columns:1fr;gap:14px}
+  .teaching-grid{grid-template-columns:1fr}
+  .pub-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr}
+  .achieve-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .container{padding:0 20px}
+  .hero-title{font-size:46px;letter-spacing:-1.5px}
+  .hero-tags{grid-template-columns:1fr;gap:16px}
+  .stats-grid{grid-template-columns:1fr}
+  .section-title, .about-left h2{font-size:28px}
+  .cta-box h2{font-size:32px}
+  .nav-toggle{display:inline-block}
+  nav{
+    position:absolute;
+    left:20px;
+    right:20px;
+    top:74px;
+    background:rgba(16,16,16,0.95);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px;
+    padding:18px;
+    display:none;
+    flex-direction:column;
+    gap:14px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.8);
+  }
+  nav.open{display:flex}
+  .header-actions .btn-touch{display:none}
+}
+
+.lang-switch{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:13px;font-weight:700}
+.lang-switch a{color:#888;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.12)}
+.lang-switch a.active{color:#fff;border-color:var(--primary)}
+.lang-switch a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <a href="#home" class="logo">Portofolio<span>.</span></a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-menu">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="microteaching.html">Microteaching</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch"><a href="index.html" class="active" hreflang="id">ID</a><a href="en.html" hreflang="en">EN</a></div>
+        <a class="btn-touch" href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer">
+          LinkedIn <span class="arrow"><i class="fa-brands fa-linkedin-in"></i></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-image-container">
+      <img src="image-01.png" alt="Setyo Luthfi Okta Yohandoko, M.Mat." class="hero-image" id="hero-img-static">
+    </div>
+
+    <div class="hero-left reveal">
+      <p class="hero-greeting">Setyo Luthfi Okta Yohandoko, M.Mat.</p>
+      <h1 class="hero-title">Researcher</h1>
+      <p class="hero-subtitle">
+        Bridging mathematical theory and modern AI to craft <span>intelligent, data-driven solutions</span>.
+      </p>
+
+      <div class="hero-tags">
+        <div class="tag-item">
+          <span class="tag-number">&bull; 01</span>
+          <span class="tag-label">Mathematics and Statistics Education</span>
+        </div>
+        <div class="tag-item">
+          <span class="tag-number">&bull; 02</span>
+          <span class="tag-label">Data Science & Actuarial Modeling</span>
+        </div>
+        <div class="tag-item">
+          <span class="tag-number">&bull; 03</span>
+          <span class="tag-label">Operations Research & Optimization</span>
+        </div>
+        <div class="tag-item">
+          <span class="tag-number">&bull; 04</span>
+          <span class="tag-label">Scientific Research & Publishing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right reveal" style="transition-delay:.15s">
+      <div class="hero-right-card">
+        <h3>Research to Real-World Impact.</h3>
+        <p>
+          Transforming complex datasets and theoretical mathematics into predictive machine learning algorithms, risk frameworks, and high-impact scientific publications.
+        </p>
+        <div class="hero-social-links">
+          <a href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/Setyol" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://scholar.google.com/citations?user=dEiviFYAAAAJ" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Google Scholar">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </a>
+          <a href="mailto:setyol@outlook.com" class="social-icon-btn" title="Email: setyol@outlook.com">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="#publications" class="social-icon-btn" title="View Publications">
+            <i class="fa-solid fa-book-open"></i>
+          </a>
+          <button type="button" class="social-icon-btn" id="btn-copy-email" title="Salin Email: setyol@outlook.com" style="cursor:pointer;border:none">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ABOUT SECTION -->
+  <section class="about-section reveal" id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <span class="section-tag"><i class="fa-solid fa-user"></i> About Me</span>
+        <h2>Bridging Rigorous Mathematics & Modern Data Science</h2>
+        <p class="about-lead">
+          Halo, saya <strong>Setyo Luthfi Okta Yohandoko, M.Mat.</strong> seorang akademisi matematika dan spesialis Data Science dengan komitmen kuat dalam menjembatani teori matematis terstruktur dengan inovasi komputasi praktis.
+        </p>
+        <p class="about-body">
+          Dengan fondasi kuat dalam Statistika Terapan, Teori Risiko Aktuaria, Riset Operasi, dan Machine Learning, saya terbiasa mengolah dataset kompleks menjadi model prediktif yang valid, presisi, dan berdampak nyata. Saya juga aktif sebagai Peer Reviewer pada penerbit internasional ternama (Routledge / Taylor & Francis Group), Asisten Editor jurnal ilmiah (OJS), narasumber metodologi riset, serta tutor online di Universitas Terbuka.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Publikasi Ilmiah & Buku</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">3.55</span>
+            <span class="stat-label">IPK Magister Matematika (Unpad)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Dedikasi Analitik & Integritas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="about-card">
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:22px;color:#fff;display:flex;align-items:center;gap:10px">
+            <i class="fa-solid fa-graduation-cap" style="color:var(--primary)"></i> Riwayat Pendidikan
+          </h3>
+
+          <!-- S2 Unpad -->
+          <div class="edu-timeline-item">
+            <div class="edu-item-body">
+              <div class="edu-logo-box">
+                <img src="Unpad.png" alt="Logo Universitas Padjadjaran">
+              </div>
+              <div class="edu-details">
+                <div class="edu-degree">Magister Matematika (M.Mat.)</div>
+                <div class="edu-inst">Universitas Padjadjaran, Bandung</div>
+                <div class="edu-meta">Des 2023 – Nov 2025 | IPK: 3.55 / 4.00</div>
+                <div class="edu-desc">
+                  Fokus: Matematika Finansial, Riset Operasi, Teori Risiko, dan Aplikasi Machine Learning pada pemodelan kuantitatif.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- S1 Unsoed -->
+          <div class="edu-timeline-item">
+            <div class="edu-item-body">
+              <div class="edu-logo-box">
+                <img src="Logo-UNSOED.png" alt="Logo Universitas Jenderal Soedirman">
+              </div>
+              <div class="edu-details">
+                <div class="edu-degree">Sarjana Matematika (S.Mat.)</div>
+                <div class="edu-inst">Universitas Jenderal Soedirman, Purwokerto</div>
+                <div class="edu-meta">Agu 2016 – Feb 2023 | IPK: 3.06 / 4.00</div>
+                <div class="edu-desc">
+                  Fokus: Matematika Finansial, Teori Risiko, Pemodelan Statistik, dan Komputasi Matematika.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SMA Negeri 2 Purwokerto -->
+          <div class="edu-timeline-item">
+            <div class="edu-item-body">
+              <div class="edu-logo-box">
+                <img src="SMAN 2 Purwokerto.png" alt="Logo SMAN 2 Purwokerto">
+              </div>
+              <div class="edu-details">
+                <div class="edu-degree">SMA Negeri 2 Purwokerto</div>
+                <div class="edu-inst">Peminatan: MIPA / IPA</div>
+                <div class="edu-meta">2012 – 2015 | Nilai Rata-rata Rapor: 90</div>
+                <div class="edu-desc">
+                  Fokus pembelajaran sains alam, matematika terapan, serta penguatan logika analitis dasar.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SMP Negeri 4 Purwokerto -->
+          <div class="edu-timeline-item">
+            <div class="edu-item-body">
+              <div class="edu-logo-box">
+                <img src="SMP N 4 Purwokerto.png" alt="Logo SMP N 4 Purwokerto">
+              </div>
+              <div class="edu-details">
+                <div class="edu-degree">SMP Negeri 4 Purwokerto</div>
+                <div class="edu-inst">Sekolah Menengah Pertama</div>
+                <div class="edu-meta">2009 – 2012 | Nilai NEM: 36 / 40</div>
+                <div class="edu-desc">
+                  Pendidikan menengah tingkat pertama dengan fondasi penalaran sains dan matematika.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL EXPERIENCE -->
+  <section class="exp-section reveal" id="experience">
+    <!-- TRUSTED EXPERIENCE MARQUEE - NO BORDER, CLICKABLE -->
+    <div class="trusted-bar" aria-label="Professional Experience" style="margin-top:0;margin-bottom:40px;border:none;background:transparent;">
+      <div style="width:100%;text-align:center;margin-bottom:20px;padding-top:6px">
+        <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Track Record</span>
+        <h2 class="section-title">Institutional Experience & Affiliations</h2>
+      </div>
+      <div class="logo-marquee">
+        <div class="logo-marquee-track">
+          <div class="logo-group">
+            <div class="logo-item" data-target="exp-mnc" title="Lihat riwayat di MNC University">
+              <img src="mnc-university-white.svg" alt="MNC University" class="img-mnc">
+              <span>MNC University</span>
+            </div>
+            <div class="logo-item" data-target="exp-drin" title="Lihat riwayat di DRIN MNC University">
+              <img src="mnc-university-white.svg" alt="DRIN MNC University" class="img-mnc">
+              <span>DRIN MNC University</span>
+            </div>
+            <div class="logo-item" data-target="exp-bulog" title="Lihat riwayat di Perum BULOG">
+              <img src="Bulog.png" alt="Perum BULOG">
+              <span>Perum BULOG</span>
+            </div>
+            <div class="logo-item" data-target="exp-jupiter" title="Lihat riwayat di Bimbel Jupiter">
+              <img src="Jupiter.png" alt="Bimbel Jupiter">
+              <span>Bimbel Jupiter</span>
+            </div>
+            <div class="logo-item" data-target="exp-alirsyad" title="Lihat riwayat di Al-Irsyad Al-Islamiyah">
+              <img src="Al-Irsyad.png" alt="Al-Irsyad Al-Islamiyah">
+              <span>Al-Irsyad Al-Islamiyah</span>
+            </div>
+            <div class="logo-item" data-target="exp-skewness" title="Lihat riwayat di Jurnal Statistika Skewness">
+              <img src="skewness.png" alt="Jurnal Statistika Skewness">
+              <span>Jurnal Skewness UNSOED</span>
+            </div>
+            <div class="logo-item" data-target="exp-ut" title="Lihat riwayat di Universitas Terbuka">
+              <img src="UT.png" alt="Universitas Terbuka">
+              <span>Universitas Terbuka</span>
+            </div>
+            <div class="logo-item" data-target="exp-routledge" title="Lihat riwayat di Routledge (Taylor & Francis Group)">
+              <img src="Routledge.png" alt="Routledge" class="img-routledge">
+              <span>Routledge</span>
+            </div>
+            <div class="logo-item" data-target="exp-neutron" title="Lihat riwayat di Neutron Yogyakarta">
+              <img src="Neutron Yogyakarta.png" alt="Neutron Yogyakarta">
+              <span>Neutron Yogyakarta</span>
+            </div>
+          </div>
+          <div class="logo-group">
+            <div class="logo-item" data-target="exp-mnc" title="Lihat riwayat di MNC University">
+              <img src="mnc-university-white.svg" alt="MNC University" class="img-mnc">
+              <span>MNC University</span>
+            </div>
+            <div class="logo-item" data-target="exp-drin" title="Lihat riwayat di DRIN MNC University">
+              <img src="mnc-university-white.svg" alt="DRIN MNC University" class="img-mnc">
+              <span>DRIN MNC University</span>
+            </div>
+            <div class="logo-item" data-target="exp-bulog" title="Lihat riwayat di Perum BULOG">
+              <img src="Bulog.png" alt="Perum BULOG">
+              <span>Perum BULOG</span>
+            </div>
+            <div class="logo-item" data-target="exp-jupiter" title="Lihat riwayat di Bimbel Jupiter">
+              <img src="Jupiter.png" alt="Bimbel Jupiter">
+              <span>Bimbel Jupiter</span>
+            </div>
+            <div class="logo-item" data-target="exp-alirsyad" title="Lihat riwayat di Al-Irsyad Al-Islamiyah">
+              <img src="Al-Irsyad.png" alt="Al-Irsyad Al-Islamiyah">
+              <span>Al-Irsyad Al-Islamiyah</span>
+            </div>
+            <div class="logo-item" data-target="exp-skewness" title="Lihat riwayat di Jurnal Statistika Skewness">
+              <img src="skewness.png" alt="Jurnal Statistika Skewness">
+              <span>Jurnal Skewness UNSOED</span>
+            </div>
+            <div class="logo-item" data-target="exp-ut" title="Lihat riwayat di Universitas Terbuka">
+              <img src="UT.png" alt="Universitas Terbuka">
+              <span>Universitas Terbuka</span>
+            </div>
+            <div class="logo-item" data-target="exp-routledge" title="Lihat riwayat di Routledge (Taylor & Francis Group)">
+              <img src="Routledge.png" alt="Routledge" class="img-routledge">
+              <span>Routledge</span>
+            </div>
+            <div class="logo-item" data-target="exp-neutron" title="Lihat riwayat di Neutron Yogyakarta">
+              <img src="Neutron Yogyakarta.png" alt="Neutron Yogyakarta">
+              <span>Neutron Yogyakarta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-bottom:20px">
+      <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Career Journey</span>
+      <h2 class="section-title">Pengalaman Profesional</h2>
+    </div>
+
+    <div class="exp-grid">
+
+      <!-- 1. Perum BULOG (Jan 2019 – Feb 2019) -->
+      <div class="exp-card" id="exp-bulog">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="Bulog.png" alt="Logo Perum BULOG" class="exp-logo-img">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Jan 2019 – Feb 2019</div>
+          <div class="exp-org">Perum BULOG</div>
+          <span class="exp-type">Internship (On-site)</span>
+        </div>
+        <div>
+          <div class="exp-role">Staff Magang Analisis Data Operasional</div>
+          <ul class="exp-points">
+            <li>Mendukung pengolahan data operasional dan pelaporan inventaris guna mengoptimalkan rantai pasok dan distribusi komoditas pangan regional.</li>
+            <li>Mengelola database terstruktur dan dokumentasi administratif untuk menjaga presisi pencatatan volume stok gudang.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Bimbel Jupiter (Apr 2019 – Jul 2023) -->
+      <div class="exp-card" id="exp-jupiter">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="Jupiter.png" alt="Logo Bimbel Jupiter" class="exp-logo-img">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Apr 2019 – Jul 2023</div>
+          <div class="exp-org">Bimbel Jupiter</div>
+          <span class="exp-type">Part-time (On-site)</span>
+        </div>
+        <div>
+          <div class="exp-role">Tutor Matematika & Tim Pengembang Kurikulum</div>
+          <ul class="exp-points">
+            <li>Merancang kurikulum dan modul pembelajaran berbasis data serta bank soal matematika komprehensif untuk seleksi ujian masuk perguruan tinggi kompetitif.</li>
+            <li>Mengembangkan kerangka kerja asesmen diagnostik menggunakan analisis performa siswa untuk mengoptimalkan kecepatan penalaran dan logika siswa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Al-Irsyad Al-Islamiyah (Des 2021 – Mei 2022) -->
+      <div class="exp-card" id="exp-alirsyad">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="Al-Irsyad.png" alt="Logo Al-Irsyad" class="exp-logo-img">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Des 2021 – Mei 2022</div>
+          <div class="exp-org">Al-Irsyad Al-Islamiyah Boarding School</div>
+          <span class="exp-type">Kontrak Pengajar</span>
+        </div>
+        <div>
+          <div class="exp-role">Guru Matematika & IT / Penalaran Komputasional</div>
+          <ul class="exp-points">
+            <li>Menyusun alur pengajaran literasi digital, desain algoritma, aljabar, dan kalkulus untuk membangun fondasi computational thinking.</li>
+            <li>Menerapkan instrumen evaluasi analitis kuantitatif guna memantau perkembangan kompetensi kognitif dan teknis siswa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Research Collaboration Community (Jul 2023 – Sekarang) -->
+      <div class="exp-card" id="exp-rcc">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <span style="font-size:24px;color:var(--primary);display:inline-flex;align-items:center;gap:8px"><i class="fa-solid fa-layer-group"></i> <strong style="font-size:15px;color:#fff">RCC</strong></span>
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Jul 2023 – Sekarang</div>
+          <div class="exp-org">Research Collaboration Community</div>
+          <span class="exp-type">Full-time (On-site)</span>
+        </div>
+        <div>
+          <div class="exp-role">Associate Science Journal Manager</div>
+          <ul class="exp-points">
+            <li>Mengawasi seluruh siklus operasional end-to-end publikasi ilmiah internasional sebagai narahubung utama antara dewan editorial global dan akademisi.</li>
+            <li>Menjalankan kontrol mutu dan screening risiko naskah, memeriksa konsistensi kuantitatif, akurasi pemodelan matematis, dan integritas etika riset.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 5. Jurnal Statistika Skewness (Feb 2024 – Sekarang) -->
+      <div class="exp-card" id="exp-skewness">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="skewness.png" alt="Logo Jurnal Statistika Skewness" class="exp-logo-img">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Feb 2024 – Sekarang</div>
+          <div class="exp-org">Jurnal Statistika Skewness (UNSOED)</div>
+          <span class="exp-type">Editorial Team</span>
+        </div>
+        <div>
+          <div class="exp-role">Editorial Assistant</div>
+          <ul class="exp-points">
+            <li>Mengelola siklus publikasi naskah ilmiah berbasis Open Journal Systems (OJS), memastikan alur koordinasi mulus antara dewan editor, reviewer internasional, dan penulis.</li>
+            <li>Sukses mengawal dan menerbitkan 4 edisi jurnal berturut-turut (Vol. 1 No. 1 hingga Vol. 2 No. 2) dengan kepatuhan deadline yang presisi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 6. Universitas Terbuka (Mar 2026 – Sekarang) -->
+      <div class="exp-card" id="exp-ut">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="UT.png" alt="Logo Universitas Terbuka" class="exp-logo-img">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Mar 2026 – Sekarang</div>
+          <div class="exp-org">Universitas Terbuka</div>
+          <span class="exp-type">Tutor Online</span>
+        </div>
+        <div>
+          <div class="exp-role">Tutor Online Statistika (Tuton)</div>
+          <ul class="exp-points">
+            <li>Memimpin dan mengelola forum diskusi analitis mingguan untuk kelompok mahasiswa berskala besar dalam memahami konsep statistika dan kuantitatif lanjutan.</li>
+            <li>Mengevaluasi performa kohort secara terukur menggunakan metrik objektif serta memberikan feedback komprehensif pada pengerjaan tugas analisis data mahasiswa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7. Routledge (Taylor & Francis Group) (Apr 2026 – Sekarang) -->
+      <div class="exp-card" id="exp-routledge">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="Routledge.png" alt="Logo Routledge" class="exp-logo-img img-routledge">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Apr 2026 – Sekarang</div>
+          <div class="exp-org">Routledge (Taylor & Francis Group)</div>
+          <span class="exp-type">Part-time (Remote)</span>
+        </div>
+        <div>
+          <div class="exp-role">Peer Reviewer (Ad Hoc)</div>
+          <ul class="exp-points">
+            <li>Mengevaluasi manuskrip ilmiah tingkat lanjut dengan spesialisasi model risiko kebangkrutan korporat, hukum asuransi sosial, dan peramalan ekonometrika terapan.</li>
+            <li>Melakukan audit data dan metodologi kuantitatif ketat untuk memastikan presisi matematis, validitas statistik, dan kepatuhan terhadap standar penerbitan ilmiah global.</li>
+            <li>Memberikan rekomendasi strategis dan telaah teknis kepada Dewan Editorial untuk memfasilitasi keputusan penerbitan artikel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 8. Neutron Yogyakarta Cabang Bandung (Sep 2026 – Okt 2026) -->
+      <div class="exp-card" id="exp-neutron">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="Neutron Yogyakarta.png" alt="Logo Neutron Yogyakarta" class="exp-logo-img">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Sep 2026 – Okt 2026</div>
+          <div class="exp-org">Neutron Yogyakarta</div>
+          <span class="exp-type">Cabang Bandung</span>
+        </div>
+        <div>
+          <div class="exp-role">Pengajar Matematika & Tim Marketing</div>
+          <ul class="exp-points">
+            <li>Mengajar dan membimbing siswa dalam penguasaan konsep matematika dasar hingga tingkat lanjut (persiapan UTBK / SNBT dan Ujian Sekolah) dengan pendekatan penalaran analitis yang terstruktur.</li>
+            <li>Berperan aktif dalam tim marketing Neutron Cabang Bandung, merancang program sosialisasi edukatif, presentasi produk bimbingan belajar ke sekolah-sekolah mitra, serta melayani konsultasi minat akademik siswa dan wali murid.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 9. MNC University – Dosen Matematika (Okt 2026 – Sekarang) -->
+      <div class="exp-card" id="exp-mnc">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="mnc-university-white.svg" alt="Logo MNC University" class="exp-logo-img img-mnc">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Okt 2026 – Sekarang</div>
+          <div class="exp-org">MNC University</div>
+          <span class="exp-type">Full-time (On-site)</span>
+        </div>
+        <div>
+          <div class="exp-role">Dosen Matematika – Program Studi Pendidikan Matematika</div>
+          <ul class="exp-points">
+            <li>Mengampu mata kuliah Aljabar Linear, Aljabar Abstrak, Matematika Diskrit, Program Linier, serta Data Introduction and Data Preparation, termasuk penyusunan RPS dan materi perkuliahan.</li>
+            <li>Mengintegrasikan pemodelan matematis, statistika, dan machine learning ke dalam pembelajaran serta membimbing riset mahasiswa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 10. DRIN MNC University (Okt 2026 – Sekarang) -->
+      <div class="exp-card" id="exp-drin">
+        <div class="exp-left-col">
+          <div class="exp-logo-wrap">
+            <img src="mnc-university-white.svg" alt="Logo DRIN MNC University" class="exp-logo-img img-mnc">
+          </div>
+          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Okt 2026 – Sekarang</div>
+          <div class="exp-org">DRIN – Direktorat Riset, Inovasi dan Dampak Sosial, MNC University</div>
+          <span class="exp-type">Jabatan Struktural</span>
+        </div>
+        <div>
+          <div class="exp-role">Kepala Departemen Kekayaan Intelektual dan Komersialisasi</div>
+          <ul class="exp-points">
+            <li>Mengelola pendaftaran dan portofolio kekayaan intelektual (hak cipta, paten, desain industri) hasil riset dan inovasi sivitas akademika.</li>
+            <li>Merancang strategi komersialisasi dan hilirisasi hasil riset, termasuk pemetaan kepakaran dosen dan kemitraan dengan industri.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS & RESEARCH SECTION -->
+  <section class="pub-section reveal" id="publications">
+    <div style="text-align:center;margin-bottom:20px">
+      <span class="section-tag"><i class="fa-solid fa-scroll"></i> Scholarly Works</span>
+      <h2 class="section-title">Publikasi Ilmiah & Penelitian</h2>
+      <p style="color:var(--text-muted);max-width:680px;margin:0 auto;font-size:15px;text-align:justify;text-justify:inter-word">
+        Karya ilmiah peer-reviewed dalam bidang pemodelan matematika finansial, analisis risiko asuransi, ekonometrika, dan metodologi systematic literature review.
+      </p>
+    </div>
+
+    <div class="pub-grid">
+
+      <!-- Paper 1 -->
+      <div class="pub-card">
+        <div>
+          <div class="pub-badge">Scopus Indexed (Q2) &bull; 2026</div>
+          <h3 class="pub-title">Exponential model analysis of the external debt of Indonesia using linear least square</h3>
+          <div class="pub-authors">Purwani, S., <strong>Yohandoko, S. L. O.</strong>, Dihna, E. R., & Susanti, D. (2026)</div>
+          <div class="pub-journal">Engineering Letters, 34(5), 1544-1552</div>
+          <div class="pub-tags">
+            <span class="pub-tag">Mathematical Modeling</span>
+            <span class="pub-tag">Linear Least Square</span>
+            <span class="pub-tag">Macroeconomic Debt</span>
+            <span class="pub-tag">Forecasting</span>
+          </div>
+        </div>
+        <a href="https://www.engineeringletters.com/issues_v34/issue_5/EL_34_5_07.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">
+          <i class="fa-regular fa-file-pdf"></i> Baca Paper (PDF) &rarr;
+        </a>
+      </div>
+
+      <!-- Book 2 -->
+      <div class="pub-card">
+        <div>
+          <div class="pub-badge">Monograf / Buku &bull; 2025</div>
+          <h3 class="pub-title">Menyusun artikel systematic literature review dengan Publish or Perish dan VOSviewer</h3>
+          <div class="pub-authors">Prabowo, A., <strong>Yohandoko, S. L. O.</strong>, & Amitarwati, D. P. (2025)</div>
+          <div class="pub-journal">Universitas Jenderal Soedirman Press</div>
+          <div class="pub-tags">
+            <span class="pub-tag">Bibliometrics</span>
+            <span class="pub-tag">Publish or Perish</span>
+            <span class="pub-tag">VOSviewer</span>
+            <span class="pub-tag">Systematic Literature Review</span>
+          </div>
+        </div>
+        <a href="https://press.unsoed.ac.id/home/layanan_detail/185" target="_blank" rel="noopener noreferrer" class="pub-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Buku (UNSOED Press) &rarr;
+        </a>
+      </div>
+
+      <!-- Paper 3 -->
+      <div class="pub-card">
+        <div>
+          <div class="pub-badge">SINTA Indexed (S2) &bull; 2025</div>
+          <h3 class="pub-title">Systematic Literature Review: Optimal Stopping and Investment Optimization for Bankruptcy Risk Management in Sharia Insurance</h3>
+          <div class="pub-authors"><strong>Okta Yohandoko, S.</strong>, Chaerani, D., & Sukono, F. (2025)</div>
+          <div class="pub-journal">CAUCHY: Jurnal Matematika Murni dan Aplikasi, 10(2), 738-763</div>
+          <div class="pub-tags">
+            <span class="pub-tag">Optimal Stopping</span>
+            <span class="pub-tag">Bankruptcy Risk</span>
+            <span class="pub-tag">Takaful / Sharia Insurance</span>
+            <span class="pub-tag">Investment Optimization</span>
+          </div>
+        </div>
+        <a href="https://doi.org/10.18860/cauchy.v10i2.35523" target="_blank" rel="noopener noreferrer" class="pub-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI: 10.18860/cauchy.v10i2.35523 &rarr;
+        </a>
+      </div>
+
+      <!-- Paper 4 -->
+      <div class="pub-card">
+        <div>
+          <div class="pub-badge">SINTA Indexed (S5) &bull; 2024</div>
+          <h3 class="pub-title">Risk analysis using Poisson-Pareto models to estimate reserve funds for catastrophic diseases in national health insurance</h3>
+          <div class="pub-authors"><strong>Yohandoko, S.</strong>, Pangestika, A. A., & Salih, Y. (2024)</div>
+          <div class="pub-journal">International Journal of Quantitative Research and Modeling, 5(4), 370-377</div>
+          <div class="pub-tags">
+            <span class="pub-tag">Poisson-Pareto Model</span>
+            <span class="pub-tag">Catastrophic Diseases</span>
+            <span class="pub-tag">BPJS / Health Insurance</span>
+            <span class="pub-tag">Reserve Funds Estimation</span>
+          </div>
+        </div>
+        <a href="https://doi.org/10.46336/ijqrm.v5i4.818" target="_blank" rel="noopener noreferrer" class="pub-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI: 10.46336/ijqrm.v5i4.818 &rarr;
+        </a>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:36px">
+      <a href="https://scholar.google.com/citations?user=dEiviFYAAAAJ&hl=id" target="_blank" rel="noopener noreferrer" class="btn-orange" style="font-size:14px;padding:12px 30px">
+        Kunjungi Profil Google Scholar
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS & TECH STACK -->
+  <section class="skills-section reveal" id="skills">
+    <div style="text-align:center;margin-bottom:20px">
+      <span class="section-tag"><i class="fa-solid fa-microchip"></i> Expertise</span>
+      <h2 class="section-title">Keahlian & Ekosistem Teknologi</h2>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-box">
+        <div class="skill-icon-header">
+          <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>Data Science & ML</h3>
+        </div>
+        <p>
+          Algoritma machine learning, pemrosesan dataset kuantitatif, analisis klasifikasi, dan regresi terapan.
+        </p>
+        <div class="skill-tags">
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Machine Learning</span>
+          <span class="skill-chip">R Studio</span>
+          <span class="skill-chip">Scikit-Learn</span>
+          <span class="skill-chip">Data Wrangling</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <div class="skill-icon-header">
+          <div class="skill-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <h3>Statistik & Aktuaria</h3>
+        </div>
+        <p>
+          Pemodelan stokastik, teori kebangkrutan, model Poisson-Pareto, riset operasi, dan optimasi finansial.
+        </p>
+        <div class="skill-tags">
+          <span class="skill-chip">Statistical Modeling</span>
+          <span class="skill-chip">Risk Theory</span>
+          <span class="skill-chip">Operations Research</span>
+          <span class="skill-chip">SPSS</span>
+          <span class="skill-chip">STATA</span>
+          <span class="skill-chip">E-Views</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <div class="skill-icon-header">
+          <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>Data Tools & Cloud</h3>
+        </div>
+        <p>
+          Pengelolaan query relasional, visualisasi dashboard interaktif, serta infrastruktur cloud data.
+        </p>
+        <div class="skill-tags">
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">Advanced MS Excel</span>
+          <span class="skill-chip">Tableau</span>
+          <span class="skill-chip">Power BI</span>
+          <span class="skill-chip">AWS Cloud (SaaS)</span>
+          <span class="skill-chip">Open Journal Systems</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS & CERTIFICATES -->
+  <section class="achieve-section reveal" id="achievements">
+    <div style="text-align:center;margin-bottom:20px">
+      <span class="section-tag"><i class="fa-solid fa-award"></i> Honors & Credentials</span>
+      <h2 class="section-title">Penghargaan & Sertifikasi</h2>
+    </div>
+
+    <div class="achieve-grid">
+
+      <!-- Gold Medal -->
+      <div class="achieve-card">
+        <div class="achieve-icon-wrap" style="color:#ffb703;background:rgba(255,183,3,0.14)">
+          <i class="fa-solid fa-medal"></i>
+        </div>
+        <div class="achieve-content">
+          <h4>Medali Gold - Kompetisi Nasional Online 2021</h4>
+          <div class="achieve-org">Edutainer Nusantara Fair Indonesia (ENF)</div>
+          <div class="achieve-desc">
+            Meraih Medali Gold dalam kategori Kualat / Perguruan Tinggi (Universitas Jenderal Soedirman) pada acara kompetisi <em>"Virtual Generation Ready To New Normal & Millennials To Revolution Industry 4.0"</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- PTM BIMA -->
+      <div class="achieve-card">
+        <div class="achieve-icon-wrap" style="color:#38bdf8;background:rgba(56,189,248,0.14)">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div class="achieve-content">
+          <h4>Peraih Pendanaan Penelitian Tesis Magister (PTM) BIMA 2025</h4>
+          <div class="achieve-org">DRTPM Kemdikbudristek RI (2025)</div>
+          <div class="achieve-desc">
+            Penerima hibah pendanaan riset kompetitif nasional skema Penelitian Tesis Magister (PTM) melalui portal BIMA Kemdikbudristek RI untuk mendukung akselerasi riset tesis dan publikasi ilmiah bereputasi.
+          </div>
+        </div>
+      </div>
+
+      <!-- Narasumber -->
+      <div class="achieve-card">
+        <div class="achieve-icon-wrap">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <div class="achieve-content">
+          <h4>Narasumber Pelatihan Systematic Literature Review</h4>
+          <div class="achieve-org">FMIPA Universitas Jenderal Soedirman (2026)</div>
+          <div class="achieve-desc">
+            Dipercaya sebagai pemateri utama dalam pelatihan penyusunan artikel Systematic Literature Review (SLR) menggunakan tools bibliometrik <em>Publish or Perish</em> dan <em>VOSviewer</em> bagi sivitas akademika.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CERTIFICATES LIST -->
+    <div class="certs-container">
+      <h3 style="font-size:19px;font-weight:800;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:10px">
+        <i class="fa-solid fa-certificate" style="color:var(--primary)"></i> Lisensi & Sertifikasi Profesional
+      </h3>
+      <p style="font-size:13px;color:#888;margin-bottom:20px">
+        Sertifikasi kompetensi resmi dalam bidang Sains Data, Analisis Data, Cloud Computing, dan Pedagogi Digital:
+      </p>
+
+      <div class="certs-grid">
+
+        <div class="cert-pill">
+          <i class="fa-solid fa-certificate"></i>
+          <div>
+            <div class="cert-name">Associate Data Scientist</div>
+            <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-solid fa-chart-column"></i>
+          <div>
+            <div class="cert-name">Data Analysis (Micro-Credential)</div>
+            <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-brands fa-aws"></i>
+          <div>
+            <div class="cert-name">Cloud Computing - AWS</div>
+            <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-solid fa-network-wired"></i>
+          <div>
+            <div class="cert-name">Associate Network Administrator</div>
+            <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-brands fa-python"></i>
+          <div>
+            <div class="cert-name">Data Analyst with SQL & Python</div>
+            <div class="cert-issuer">Bootcamp Study Case &bull; DQLab & Xeratic (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-solid fa-file-excel"></i>
+          <div>
+            <div class="cert-name">Data Analyst with Excel</div>
+            <div class="cert-issuer">Bootcamp Study Case &bull; DQLab & Xeratic (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-solid fa-robot"></i>
+          <div>
+            <div class="cert-name">Machine Learning & AI for Beginner</div>
+            <div class="cert-issuer">DQLab & Xeratic (2026)</div>
+          </div>
+        </div>
+
+        <div class="cert-pill">
+          <i class="fa-solid fa-chalkboard"></i>
+          <div>
+            <div class="cert-name">Online Tutorial Management (Tuton Tahap 1)</div>
+            <div class="cert-issuer">LMS & Cohort Facilitation &bull; Universitas Terbuka (2026)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- MICROTEACHING SECTION -->
+  <section class="teaching-section reveal" id="microteaching">
+    <div style="text-align:center;margin-bottom:20px">
+      <span class="section-tag"><i class="fa-solid fa-chalkboard-user"></i> Pedagogical Practice</span>
+      <h2 class="section-title">Pengajaran Akademik</h2>
+      <p style="color:var(--text-muted);max-width:740px;margin:0 auto;font-size:15px;text-align:justify;text-justify:inter-word">
+        Praktik pedagogi dan pengajaran terstruktur dalam mentransfer pemahaman konsep matematika, statistika analitis, dan computational thinking melalui metode penalaran deduktif-induktif, dekonstruksi masalah, serta pemanfaatan platform pembelajaran digital modern.
+      </p>
+    </div>
+
+    <div class="teaching-grid">
+
+      <!-- Tuton UT -->
+      <div class="teaching-card">
+        <div class="teaching-header">
+          <div class="teaching-icon"><i class="fa-solid fa-laptop"></i></div>
+          <div>
+            <h3 class="teaching-title">Fasilitasi Tutorial Online (Tuton)</h3>
+            <div class="teaching-org">Universitas Terbuka (Statistika Dasar & Terapan)</div>
+          </div>
+        </div>
+        <p class="teaching-desc">
+          Mengelola kelas daring berskala besar menggunakan Learning Management System (Moodle-based LMS). Menyusun stimulus inisiasi mingguan, memoderasi forum diskusi analitis, serta memberikan koreksi tugas secara konstruktif dan terukur bagi mahasiswa dari berbagai latar belakang.
+        </p>
+        <div class="teaching-badges">
+          <span class="teaching-badge">LMS Moodle</span>
+          <span class="teaching-badge">Cohort Mentoring</span>
+          <span class="teaching-badge">Asesmen Terukur</span>
+        </div>
+      </div>
+
+      <!-- UTBK & Competitive Exam -->
+      <div class="teaching-card">
+        <div class="teaching-header">
+          <div class="teaching-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div>
+            <h3 class="teaching-title">Penalaran Kuantitatif & Persiapan UTBK / SNBT</h3>
+            <div class="teaching-org">Neutron Yogyakarta & Bimbel Jupiter</div>
+          </div>
+        </div>
+        <p class="teaching-desc">
+          Menyampaikan materi persiapan UTBK/SNBT dan tes masuk perguruan tinggi dengan membedah soal tipe HOTS (Higher Order Thinking Skills). Menerapkan strategi pemecahan masalah cepat berbasis pemahaman konsep fundamental tanpa ketergantungan pada hafalan rumus instan semata.
+        </p>
+        <div class="teaching-badges">
+          <span class="teaching-badge">HOTS Reasoning</span>
+          <span class="teaching-badge">UTBK / SNBT</span>
+          <span class="teaching-badge">Diagnostic Assessment</span>
+        </div>
+      </div>
+
+      <!-- Computational Thinking Al-Irsyad -->
+      <div class="teaching-card">
+        <div class="teaching-header">
+          <div class="teaching-icon"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h3 class="teaching-title">Matematika Menengah & Computational Thinking</h3>
+            <div class="teaching-org">Al-Irsyad Al-Islamiyah Boarding School</div>
+          </div>
+        </div>
+        <p class="teaching-desc">
+          Mengintegrasikan konsep aljabar, kalkulus, dan logika algoritma ke dalam latihan terstruktur. Mendorong siswa mengembangkan cara berpikir algoritmik dan computational thinking untuk menyelesaikan persoalan sains dan logika modern.
+        </p>
+        <div class="teaching-badges">
+          <span class="teaching-badge">Aljabar & Kalkulus</span>
+          <span class="teaching-badge">Algorithm Design</span>
+          <span class="teaching-badge">Literasi Digital</span>
+        </div>
+      </div>
+
+      <!-- Workshop SLR & Bibliometrik -->
+      <div class="teaching-card">
+        <div class="teaching-header">
+          <div class="teaching-icon"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <h3 class="teaching-title">Workshop Metodologi Riset & Bibliometrik</h3>
+            <div class="teaching-org">Pelatihan Sivitas Akademika FMIPA UNSOED</div>
+          </div>
+        </div>
+        <p class="teaching-desc">
+          Berperan sebagai narasumber microteaching dalam workshop penyusunan artikel Systematic Literature Review (SLR). Memandu peserta melakukan mining metadata literatur via Publish or Perish dan visualisasi peta jejaring riset menggunakan VOSviewer secara langsung (live hands-on demonstration).
+        </p>
+        <div class="teaching-badges">
+          <span class="teaching-badge">Hands-on Workshop</span>
+          <span class="teaching-badge">Publish or Perish</span>
+          <span class="teaching-badge">VOSviewer</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:36px">
+      <a href="microteaching.html" class="btn-orange" style="font-size:14px;padding:12px 30px">
+        Microteaching
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT SECTION -->
+  <section class="cta-section reveal" id="contact">
+    <div class="cta-box">
+      <span class="section-tag"><i class="fa-solid fa-envelope-open-text"></i> Let's Collaborate</span>
+      <h2>Tertarik Berkolaborasi Dalam Riset atau Proyek Data?</h2>
+      <p>
+        Saya terbuka untuk peluang kolaborasi riset, data science consultation, telaah manuskrip jurnal, maupun sesi pelatihan analisis data.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer" class="btn-orange">
+          <i class="fa-brands fa-linkedin"></i> Kunjungi Profil LinkedIn
+        </a>
+        <a href="mailto:setyol@outlook.com" class="btn-secondary">
+          <i class="fa-solid fa-envelope"></i> Kirim Email (setyol@outlook.com)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="margin-bottom:12px;display:flex;justify-content:center;gap:20px">
+      <a href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/Setyol" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a href="https://scholar.google.com/citations?user=dEiviFYAAAAJ" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a>
+      <a href="mailto:setyol@outlook.com"><i class="fa-solid fa-envelope"></i> Email</a>
+      <a href="#home"><i class="fa-solid fa-arrow-up"></i> Ke Atas</a>
+    </div>
+    <p>&copy; 2026 Setyo Luthfi Okta Yohandoko, M.Mat. All rights reserved.</p>
+  </footer>
+
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="copy-toast"><i class="fa-solid fa-check" style="color:#39ff14"></i> Email <strong>setyol@outlook.com</strong> disalin ke clipboard!</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // Hero image reveal
+  var img = document.getElementById('hero-img-static');
+  if(img){
+    setTimeout(function(){ img.classList.add('loaded'); }, 150);
+  }
+
+  // Sticky header hide/show on scroll
+  var hdr = document.getElementById('site-header');
+  var lastScroll = 0;
+  if(hdr){
+    window.addEventListener('scroll', function(){
+      var current = window.scrollY;
+      if(current > 80 && current > lastScroll){
+        hdr.classList.add('hidden');
+      } else {
+        hdr.classList.remove('hidden');
+      }
+      lastScroll = current;
+    });
+  }
+
+  // Mobile menu toggle
+  var tg = document.getElementById('nav-toggle');
+  var mn = document.getElementById('nav-menu');
+  if(tg && mn){
+    tg.addEventListener('click', function(){
+      mn.classList.toggle('open');
+    });
+    // Close mobile menu on link click
+    mn.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
+        mn.classList.remove('open');
+      });
+    });
+  }
+
+  // Scroll reveal animation
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(function(el){ observer.observe(el); });
+
+  // Active navigation spy
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', function(){
+    var scrollPos = window.scrollY + 200;
+    sections.forEach(function(sec){
+      var top = sec.offsetTop;
+      var height = sec.offsetHeight;
+      var id = sec.getAttribute('id');
+      if(scrollPos >= top && scrollPos < top + height){
+        navLinks.forEach(function(link){
+          link.classList.remove('active');
+          if(link.getAttribute('href') === '#' + id){
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  });
+
+  // Marquee logo click interaction -> Jump and highlight card
+  var marqueeItems = document.querySelectorAll('.logo-item[data-target]');
+  marqueeItems.forEach(function(item){
+    item.addEventListener('click', function(){
+      var targetId = item.getAttribute('data-target');
+      var targetEl = document.getElementById(targetId);
+      if(targetEl){
+        var headerOffset = 95;
+        var elPos = targetEl.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({
+          top: elPos - headerOffset,
+          behavior: 'smooth'
+        });
+        targetEl.classList.add('highlight-pulse');
+        setTimeout(function(){
+          targetEl.classList.remove('highlight-pulse');
+        }, 2500);
+      }
+    });
+  });
+
+  // Copy email button
+  var copyBtn = document.getElementById('btn-copy-email');
+  var toast = document.getElementById('copy-toast');
+  if(copyBtn && toast){
+    copyBtn.addEventListener('click', function(){
+      var email = 'setyol@outlook.com';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(showToast);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast();
+      }
+    });
+  }
+
+  function showToast(){
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 3000);
+  }
+});
+</script>
+</body>
+</html>
