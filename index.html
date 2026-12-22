@@ -329,7 +329,7 @@ nav a.active::after{
   transition:all .3s;
 }
 .stat-box:hover{border-color:var(--primary);transform:translateY(-4px);background:rgba(255,85,0,0.05)}
-.stat-num{font-size:32px;font-weight:800;color:var(--primary);display:block;line-height:1}
+.stat-num{font-size:18px;white-space:nowrap;font-weight:800;color:var(--primary);display:block;line-height:1}
 .stat-label{font-size:13px;color:#a0a0a0;margin-top:8px;font-weight:600}
 
 .about-card{
@@ -795,7 +795,7 @@ footer a:hover{color:var(--primary)}
       <div class="header-actions">
         <div class="lang-switch"><a href="index.html" class="active" hreflang="id">ID</a><a href="en.html" hreflang="en">EN</a></div>
         <a class="btn-touch" href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer">
-          LinkedIn <span class="arrow"><i class="fa-brands fa-linkedin-in"></i></span>
+          LinkedIn
         </a>
       </div>
     </div>
@@ -853,9 +853,6 @@ footer a:hover{color:var(--primary)}
           <a href="mailto:setyol@outlook.com" class="social-icon-btn" title="Email: setyol@outlook.com">
             <i class="fa-solid fa-envelope"></i>
           </a>
-          <a href="#publications" class="social-icon-btn" title="View Publications">
-            <i class="fa-solid fa-book-open"></i>
-          </a>
           <button type="button" class="social-icon-btn" id="btn-copy-email" title="Salin Email: setyol@outlook.com" style="cursor:pointer;border:none">
             <i class="fa-solid fa-copy"></i>
           </button>
@@ -868,7 +865,7 @@ footer a:hover{color:var(--primary)}
   <section class="about-section reveal" id="about">
     <div class="about-grid">
       <div class="about-left">
-        <span class="section-tag"><i class="fa-solid fa-user"></i> About Me</span>
+        <span class="section-tag">About Me</span>
         <h2>Bridging Rigorous Mathematics & Modern Data Science</h2>
         <p class="about-lead">
           Halo, saya <strong>Setyo Luthfi Okta Yohandoko, M.Mat.</strong> seorang akademisi matematika dan spesialis Data Science dengan komitmen kuat dalam menjembatani teori matematis terstruktur dengan inovasi komputasi praktis.
@@ -879,16 +876,16 @@ footer a:hover{color:var(--primary)}
 
         <div class="stats-grid">
           <div class="stat-box">
-            <span class="stat-num">4+</span>
-            <span class="stat-label">Publikasi Ilmiah & Buku</span>
+            <span class="stat-num">Aktuaria</span>
+            <span class="stat-label">Teori Risiko &amp; Asuransi Syariah</span>
           </div>
           <div class="stat-box">
-            <span class="stat-num">M.Mat.</span>
-            <span class="stat-label">Magister Matematika (Unpad)</span>
+            <span class="stat-num">Data Science</span>
+            <span class="stat-label">Machine Learning &amp; Pemodelan Prediktif</span>
           </div>
           <div class="stat-box">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Dedikasi Analitik & Integritas</span>
+            <span class="stat-num">Statistika</span>
+            <span class="stat-label">Statistika Terapan &amp; Riset Operasi</span>
           </div>
         </div>
       </div>
@@ -896,7 +893,7 @@ footer a:hover{color:var(--primary)}
       <div class="about-right">
         <div class="about-card">
           <h3 style="font-size:20px;font-weight:800;margin-bottom:22px;color:#fff;display:flex;align-items:center;gap:10px">
-            <i class="fa-solid fa-graduation-cap" style="color:var(--primary)"></i> Riwayat Pendidikan
+            Riwayat Pendidikan
           </h3>
 
           <!-- S2 Unpad -->
@@ -977,7 +974,7 @@ footer a:hover{color:var(--primary)}
     <!-- TRUSTED EXPERIENCE MARQUEE - NO BORDER, CLICKABLE -->
     <div class="trusted-bar" aria-label="Professional Experience" style="margin-top:0;margin-bottom:40px;border:none;background:transparent;">
       <div style="width:100%;text-align:center;margin-bottom:20px;padding-top:6px">
-        <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Track Record</span>
+        <span class="section-tag">Track Record</span>
         <h2 class="section-title">Institutional Experience & Affiliations</h2>
       </div>
       <div class="logo-marquee">
@@ -1062,7 +1059,7 @@ footer a:hover{color:var(--primary)}
       </div>
     </div>
     <div style="text-align:center;margin-bottom:20px">
-      <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Career Journey</span>
+      <span class="section-tag">Career Journey</span>
       <h2 class="section-title">Pengalaman Profesional</h2>
     </div>
 
@@ -1074,7 +1071,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="bulog.webp" alt="Logo Perum BULOG" class="exp-logo-img">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Jan 2019 – Feb 2019</div>
+          <div class="exp-period">Jan 2019 – Feb 2019</div>
           <div class="exp-org">Perum BULOG</div>
           <span class="exp-type">Internship (On-site)</span>
         </div>
@@ -1093,7 +1090,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="jupiter.webp" alt="Logo Bimbel Jupiter" class="exp-logo-img">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Apr 2019 – Jul 2023</div>
+          <div class="exp-period">Apr 2019 – Jul 2023</div>
           <div class="exp-org">Bimbel Jupiter</div>
           <span class="exp-type">Part-time (On-site)</span>
         </div>
@@ -1112,7 +1109,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="al-irsyad.webp" alt="Logo Al-Irsyad" class="exp-logo-img">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Des 2021 – Mei 2022</div>
+          <div class="exp-period">Des 2021 – Mei 2022</div>
           <div class="exp-org">Al-Irsyad Al-Islamiyah Boarding School</div>
           <span class="exp-type">Kontrak Pengajar</span>
         </div>
@@ -1129,9 +1126,9 @@ footer a:hover{color:var(--primary)}
       <div class="exp-card" id="exp-rcc">
         <div class="exp-left-col">
           <div class="exp-logo-wrap">
-            <span style="font-size:24px;color:var(--primary);display:inline-flex;align-items:center;gap:8px"><i class="fa-solid fa-layer-group"></i> <strong style="font-size:15px;color:#fff">RCC</strong></span>
+            <span style="font-size:24px;color:var(--primary);display:inline-flex;align-items:center;gap:8px"><strong style="font-size:15px;color:#fff">RCC</strong></span>
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Jul 2023 – Sekarang</div>
+          <div class="exp-period">Jul 2023 – Sekarang</div>
           <div class="exp-org">Research Collaboration Community</div>
           <span class="exp-type">Full-time (On-site)</span>
         </div>
@@ -1150,7 +1147,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="skewness.webp" alt="Logo Jurnal Statistika Skewness" class="exp-logo-img">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Feb 2024 – Sekarang</div>
+          <div class="exp-period">Feb 2024 – Sekarang</div>
           <div class="exp-org">Jurnal Statistika Skewness (UNSOED)</div>
           <span class="exp-type">Editorial Team</span>
         </div>
@@ -1169,7 +1166,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="ut.webp" alt="Logo Universitas Terbuka" class="exp-logo-img">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Mar 2026 – Sekarang</div>
+          <div class="exp-period">Mar 2026 – Sekarang</div>
           <div class="exp-org">Universitas Terbuka</div>
           <span class="exp-type">Tutor Online</span>
         </div>
@@ -1188,7 +1185,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="routledge.webp" alt="Logo Routledge" class="exp-logo-img img-routledge">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Apr 2026 – Sekarang</div>
+          <div class="exp-period">Apr 2026 – Sekarang</div>
           <div class="exp-org">Routledge (Taylor & Francis Group)</div>
           <span class="exp-type">Part-time (Remote)</span>
         </div>
@@ -1208,7 +1205,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="neutron-yogyakarta.webp" alt="Logo Neutron Yogyakarta" class="exp-logo-img">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Sep 2026 – Okt 2026</div>
+          <div class="exp-period">Sep 2026 – Okt 2026</div>
           <div class="exp-org">Neutron Yogyakarta</div>
           <span class="exp-type">Cabang Bandung</span>
         </div>
@@ -1227,7 +1224,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="mnc-university-white.svg" alt="Logo MNC University" class="exp-logo-img img-mnc">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Okt 2026 – Sekarang</div>
+          <div class="exp-period">Okt 2026 – Sekarang</div>
           <div class="exp-org">MNC University</div>
           <span class="exp-type">Full-time (On-site)</span>
         </div>
@@ -1246,7 +1243,7 @@ footer a:hover{color:var(--primary)}
           <div class="exp-logo-wrap">
             <img src="mnc-university-white.svg" alt="Logo DRIN MNC University" class="exp-logo-img img-mnc">
           </div>
-          <div class="exp-period"><i class="fa-regular fa-calendar-check"></i> Okt 2026 – Sekarang</div>
+          <div class="exp-period">Okt 2026 – Sekarang</div>
           <div class="exp-org">DRIN – Direktorat Riset, Inovasi dan Dampak Sosial, MNC University</div>
           <span class="exp-type">Jabatan Struktural</span>
         </div>
@@ -1265,7 +1262,7 @@ footer a:hover{color:var(--primary)}
   <!-- PUBLICATIONS & RESEARCH SECTION -->
   <section class="pub-section reveal" id="publications">
     <div style="text-align:center;margin-bottom:20px">
-      <span class="section-tag"><i class="fa-solid fa-scroll"></i> Scholarly Works</span>
+      <span class="section-tag">Scholarly Works</span>
       <h2 class="section-title">Publikasi Ilmiah & Penelitian</h2>
       <p style="color:var(--text-muted);max-width:680px;margin:0 auto;font-size:15px;text-align:justify;text-justify:inter-word">
         Karya ilmiah peer-reviewed dalam bidang pemodelan matematika finansial, analisis risiko asuransi, ekonometrika, dan metodologi systematic literature review.
@@ -1289,7 +1286,7 @@ footer a:hover{color:var(--primary)}
           </div>
         </div>
         <a href="https://www.engineeringletters.com/issues_v34/issue_5/EL_34_5_07.pdf" target="_blank" rel="noopener noreferrer" class="pub-link">
-          <i class="fa-regular fa-file-pdf"></i> Baca Paper (PDF) &rarr;
+          Baca Paper (PDF) &rarr;
         </a>
       </div>
 
@@ -1308,7 +1305,7 @@ footer a:hover{color:var(--primary)}
           </div>
         </div>
         <a href="https://press.unsoed.ac.id/home/layanan_detail/185" target="_blank" rel="noopener noreferrer" class="pub-link">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Buku (UNSOED Press) &rarr;
+          Lihat Buku (UNSOED Press) &rarr;
         </a>
       </div>
 
@@ -1327,7 +1324,7 @@ footer a:hover{color:var(--primary)}
           </div>
         </div>
         <a href="https://doi.org/10.18860/cauchy.v10i2.35523" target="_blank" rel="noopener noreferrer" class="pub-link">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI: 10.18860/cauchy.v10i2.35523 &rarr;
+          DOI: 10.18860/cauchy.v10i2.35523 &rarr;
         </a>
       </div>
 
@@ -1346,7 +1343,7 @@ footer a:hover{color:var(--primary)}
           </div>
         </div>
         <a href="https://doi.org/10.46336/ijqrm.v5i4.818" target="_blank" rel="noopener noreferrer" class="pub-link">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> DOI: 10.46336/ijqrm.v5i4.818 &rarr;
+          DOI: 10.46336/ijqrm.v5i4.818 &rarr;
         </a>
       </div>
 
@@ -1362,7 +1359,7 @@ footer a:hover{color:var(--primary)}
   <!-- SKILLS & TECH STACK -->
   <section class="skills-section reveal" id="skills">
     <div style="text-align:center;margin-bottom:20px">
-      <span class="section-tag"><i class="fa-solid fa-microchip"></i> Expertise</span>
+      <span class="section-tag">Expertise</span>
       <h2 class="section-title">Keahlian & Ekosistem Teknologi</h2>
     </div>
 
@@ -1370,7 +1367,6 @@ footer a:hover{color:var(--primary)}
 
       <div class="skill-box">
         <div class="skill-icon-header">
-          <div class="skill-icon"><i class="fa-solid fa-brain"></i></div>
           <h3>Data Science & ML</h3>
         </div>
         <p>
@@ -1387,7 +1383,6 @@ footer a:hover{color:var(--primary)}
 
       <div class="skill-box">
         <div class="skill-icon-header">
-          <div class="skill-icon"><i class="fa-solid fa-chart-pie"></i></div>
           <h3>Statistik & Aktuaria</h3>
         </div>
         <p>
@@ -1405,7 +1400,6 @@ footer a:hover{color:var(--primary)}
 
       <div class="skill-box">
         <div class="skill-icon-header">
-          <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
           <h3>Data Tools & Cloud</h3>
         </div>
         <p>
@@ -1427,7 +1421,7 @@ footer a:hover{color:var(--primary)}
   <!-- ACHIEVEMENTS & CERTIFICATES -->
   <section class="achieve-section reveal" id="achievements">
     <div style="text-align:center;margin-bottom:20px">
-      <span class="section-tag"><i class="fa-solid fa-award"></i> Honors & Credentials</span>
+      <span class="section-tag">Honors & Credentials</span>
       <h2 class="section-title">Penghargaan & Sertifikasi</h2>
     </div>
 
@@ -1435,9 +1429,6 @@ footer a:hover{color:var(--primary)}
 
       <!-- Gold Medal -->
       <div class="achieve-card">
-        <div class="achieve-icon-wrap" style="color:#ffb703;background:rgba(255,183,3,0.14)">
-          <i class="fa-solid fa-medal"></i>
-        </div>
         <div class="achieve-content">
           <h4>Medali Gold - Kompetisi Nasional Online 2021</h4>
           <div class="achieve-org">Edutainer Nusantara Fair Indonesia (ENF)</div>
@@ -1449,9 +1440,6 @@ footer a:hover{color:var(--primary)}
 
       <!-- PTM BIMA -->
       <div class="achieve-card">
-        <div class="achieve-icon-wrap" style="color:#38bdf8;background:rgba(56,189,248,0.14)">
-          <i class="fa-solid fa-award"></i>
-        </div>
         <div class="achieve-content">
           <h4>Peraih Pendanaan Penelitian Tesis Magister (PTM) BIMA 2025</h4>
           <div class="achieve-org">DRTPM Kemdikbudristek RI (2025)</div>
@@ -1463,9 +1451,6 @@ footer a:hover{color:var(--primary)}
 
       <!-- Narasumber -->
       <div class="achieve-card">
-        <div class="achieve-icon-wrap">
-          <i class="fa-solid fa-chalkboard-user"></i>
-        </div>
         <div class="achieve-content">
           <h4>Narasumber Pelatihan Systematic Literature Review</h4>
           <div class="achieve-org">FMIPA Universitas Jenderal Soedirman (2026)</div>
@@ -1480,7 +1465,7 @@ footer a:hover{color:var(--primary)}
     <!-- CERTIFICATES LIST -->
     <div class="certs-container">
       <h3 style="font-size:19px;font-weight:800;color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:10px">
-        <i class="fa-solid fa-certificate" style="color:var(--primary)"></i> Lisensi & Sertifikasi Profesional
+        Lisensi & Sertifikasi Profesional
       </h3>
       <p style="font-size:13px;color:#888;margin-bottom:20px">
         Sertifikasi kompetensi resmi dalam bidang Sains Data, Analisis Data, Cloud Computing, dan Pedagogi Digital:
@@ -1489,7 +1474,7 @@ footer a:hover{color:var(--primary)}
       <div class="certs-grid">
 
         <div class="cert-pill">
-          <i class="fa-solid fa-certificate"></i>
+          
           <div>
             <div class="cert-name">Associate Data Scientist</div>
             <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
@@ -1497,7 +1482,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-solid fa-chart-column"></i>
+          
           <div>
             <div class="cert-name">Data Analysis (Micro-Credential)</div>
             <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
@@ -1505,7 +1490,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-brands fa-aws"></i>
+          
           <div>
             <div class="cert-name">Cloud Computing - AWS</div>
             <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
@@ -1513,7 +1498,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-solid fa-network-wired"></i>
+          
           <div>
             <div class="cert-name">Associate Network Administrator</div>
             <div class="cert-issuer">Digital Talent Scholarship - Kominfo RI (2026)</div>
@@ -1521,7 +1506,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-brands fa-python"></i>
+          
           <div>
             <div class="cert-name">Data Analyst with SQL & Python</div>
             <div class="cert-issuer">Bootcamp Study Case &bull; DQLab & Xeratic (2026)</div>
@@ -1529,7 +1514,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-solid fa-file-excel"></i>
+          
           <div>
             <div class="cert-name">Data Analyst with Excel</div>
             <div class="cert-issuer">Bootcamp Study Case &bull; DQLab & Xeratic (2026)</div>
@@ -1537,7 +1522,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-solid fa-robot"></i>
+          
           <div>
             <div class="cert-name">Machine Learning & AI for Beginner</div>
             <div class="cert-issuer">DQLab & Xeratic (2026)</div>
@@ -1545,7 +1530,7 @@ footer a:hover{color:var(--primary)}
         </div>
 
         <div class="cert-pill">
-          <i class="fa-solid fa-chalkboard"></i>
+          
           <div>
             <div class="cert-name">Online Tutorial Management (Tuton Tahap 1)</div>
             <div class="cert-issuer">LMS & Cohort Facilitation &bull; Universitas Terbuka (2026)</div>
@@ -1561,7 +1546,7 @@ footer a:hover{color:var(--primary)}
   <!-- MICROTEACHING SECTION -->
   <section class="teaching-section reveal" id="microteaching">
     <div style="text-align:center;margin-bottom:20px">
-      <span class="section-tag"><i class="fa-solid fa-chalkboard-user"></i> Pedagogical Practice</span>
+      <span class="section-tag">Pedagogical Practice</span>
       <h2 class="section-title">Pengajaran Akademik</h2>
       <p style="color:var(--text-muted);max-width:740px;margin:0 auto;font-size:15px;text-align:justify;text-justify:inter-word">
         Praktik pedagogi dan pengajaran terstruktur dalam mentransfer pemahaman konsep matematika, statistika analitis, dan computational thinking melalui metode penalaran deduktif-induktif, dekonstruksi masalah, serta pemanfaatan platform pembelajaran digital modern.
@@ -1573,7 +1558,6 @@ footer a:hover{color:var(--primary)}
       <!-- Tuton UT -->
       <div class="teaching-card">
         <div class="teaching-header">
-          <div class="teaching-icon"><i class="fa-solid fa-laptop"></i></div>
           <div>
             <h3 class="teaching-title">Fasilitasi Tutorial Online (Tuton)</h3>
             <div class="teaching-org">Universitas Terbuka (Statistika Dasar & Terapan)</div>
@@ -1592,7 +1576,6 @@ footer a:hover{color:var(--primary)}
       <!-- UTBK & Competitive Exam -->
       <div class="teaching-card">
         <div class="teaching-header">
-          <div class="teaching-icon"><i class="fa-solid fa-lightbulb"></i></div>
           <div>
             <h3 class="teaching-title">Penalaran Kuantitatif & Persiapan UTBK / SNBT</h3>
             <div class="teaching-org">Neutron Yogyakarta & Bimbel Jupiter</div>
@@ -1611,7 +1594,6 @@ footer a:hover{color:var(--primary)}
       <!-- Computational Thinking Al-Irsyad -->
       <div class="teaching-card">
         <div class="teaching-header">
-          <div class="teaching-icon"><i class="fa-solid fa-code"></i></div>
           <div>
             <h3 class="teaching-title">Matematika Menengah & Computational Thinking</h3>
             <div class="teaching-org">Al-Irsyad Al-Islamiyah Boarding School</div>
@@ -1630,7 +1612,6 @@ footer a:hover{color:var(--primary)}
       <!-- Workshop SLR & Bibliometrik -->
       <div class="teaching-card">
         <div class="teaching-header">
-          <div class="teaching-icon"><i class="fa-solid fa-users"></i></div>
           <div>
             <h3 class="teaching-title">Workshop Metodologi Riset & Bibliometrik</h3>
             <div class="teaching-org">Pelatihan Sivitas Akademika FMIPA UNSOED</div>
@@ -1658,17 +1639,17 @@ footer a:hover{color:var(--primary)}
   <!-- CTA / CONTACT SECTION -->
   <section class="cta-section reveal" id="contact">
     <div class="cta-box">
-      <span class="section-tag"><i class="fa-solid fa-envelope-open-text"></i> Let's Collaborate</span>
+      <span class="section-tag">Let's Collaborate</span>
       <h2>Tertarik Berkolaborasi Dalam Riset atau Proyek Data?</h2>
       <p>
         Saya terbuka untuk peluang kolaborasi riset, data science consultation, telaah manuskrip jurnal, maupun sesi pelatihan analisis data.
       </p>
       <div class="cta-buttons">
         <a href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer" class="btn-orange">
-          <i class="fa-brands fa-linkedin"></i> Kunjungi Profil LinkedIn
+          Kunjungi Profil LinkedIn
         </a>
         <a href="mailto:setyol@outlook.com" class="btn-secondary">
-          <i class="fa-solid fa-envelope"></i> Kirim Email (setyol@outlook.com)
+          Kirim Email (setyol@outlook.com)
         </a>
       </div>
     </div>
@@ -1677,11 +1658,11 @@ footer a:hover{color:var(--primary)}
   <!-- FOOTER -->
   <footer>
     <div style="margin-bottom:12px;display:flex;justify-content:center;gap:20px">
-      <a href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-      <a href="https://github.com/Setyol" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
-      <a href="https://scholar.google.com/citations?user=dEiviFYAAAAJ" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-graduation-cap"></i> Google Scholar</a>
-      <a href="mailto:setyol@outlook.com"><i class="fa-solid fa-envelope"></i> Email</a>
-      <a href="#home"><i class="fa-solid fa-arrow-up"></i> Ke Atas</a>
+      <a href="https://www.linkedin.com/in/setyo-luthfi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/Setyol" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=dEiviFYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a href="mailto:setyol@outlook.com">Email</a>
+      <a href="#home">Ke Atas</a>
     </div>
     <p>&copy; 2026 Setyo Luthfi Okta Yohandoko, M.Mat. All rights reserved.</p>
   </footer>
